@@ -8,7 +8,7 @@ move pieces, press toolbar buttons and change Text Labels.
 > Game modules belong to their publishers.
 
 - **Guide page:** https://iriyak.github.io/mcp-bridge-for-vassal/
-- **Download:** [latest release](https://github.com/iriyak/mcp-bridge-for-vassal/releases/latest)
+- **Download:** [release page](https://github.com/iriyak/mcp-bridge-for-vassal/releases)
   (check the SHA-256 in `SHA256SUMS`)
 - **Feedback / bugs:** [Issues](https://github.com/iriyak/mcp-bridge-for-vassal/issues)
 
