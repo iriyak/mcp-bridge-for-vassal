@@ -20,13 +20,13 @@ move pieces, press toolbar buttons and change Text Labels.
 | `*.mcpb` | Claude Desktop extension: the MCP server (24 tools). |
 | `bin/vassal-mcp-cli.exe` | The same operations from a terminal (for Claude Code or by hand). |
 | `skills/*.zip` | Two Claude skills: how to use the tools, and notes on specific game modules. |
-| `INSTALL.md` | Step-by-step install guide (**Japanese only for now**). |
+| `INSTALL.md` | Step-by-step install guide in Japanese. The English guide is [`INSTALL.en.md`](https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md) in this repository (later builds will include it in the zip). |
 
 ## Status and limits (honest list)
 
 - Tested with VASSAL 3.8.2 on Windows 11, with the Air Power v1.00 and War of 1812 modules.
   Online play with two players was checked with Air Power only.
-- Tool results, the CLI output and `INSTALL.md` are in Japanese for now.
+- Tool results, the CLI output, the settings labels of the Claude Desktop extension and the `INSTALL.md` in the zip are in Japanese for now.
 - The executables are not code-signed. Windows SmartScreen may warn you.
 - The optional HTTP entry (for using it from another PC on your LAN) is plain HTTP with a bearer token.
   Use it on a trusted LAN only.
