@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Bridge for VASSAL</title>
+<meta name="description" content="Unofficial bridge that lets Claude look at and operate a running VASSAL game. Beta, Windows x64.">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mute:#5d5d57;--line:#d9d8d0;--accent:#8a3b12;--card:#fff;--warn:#fff4e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#ecebe4;--mute:#a3a29a;--line:#3a3a35;--accent:#e8a070;--card:#1f1f1c;--warn:#2b2418}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 16px 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .3rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .6rem;padding-top:.4rem;border-top:1px solid var(--line)}
+p,li{max-width:42rem}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;overflow-x:auto}
+.tag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 .6rem;font-size:.8rem;margin-right:.3rem}
+.lead{color:var(--mute);font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);padding:.6rem 1.1rem;border-radius:6px;text-decoration:none;font-weight:600}
+.warn{background:var(--warn);border-left:4px solid var(--accent);padding:.7rem 1rem;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:left;vertical-align:top}
+footer{margin-top:3rem;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<p><span class="tag">Beta</span><span class="tag">Windows x64</span><span class="tag">Unofficial</span></p>
+<h1>MCP Bridge for VASSAL</h1>
+<p class="lead">Let Claude look at, and operate, a VASSAL game that is running on your PC: list maps and pieces, take screenshots, read the game journal, move pieces, press toolbar buttons, change Text Labels.</p>
+<p><a class="btn" href="https://github.com/iriyak/mcp-bridge-for-vassal/releases/latest">Download the latest release</a></p>
+
+<h2>What it is</h2>
+<p>A VASSAL extension (<code>.vmdx</code>) opens a token-protected port on <code>127.0.0.1</code> inside VASSAL Player. An MCP server (a Claude Desktop extension, or a command-line tool) talks to it, so Claude can use the game through 24 tools. Actions go through the same code paths a human uses, so in an online game other players see them like any other move.</p>
+<p>Lists describe their own completeness (<code>complete</code>, <code>total</code>, <code>truncated</code>, paging with a staleness check), so Claude can tell when something may be missing instead of assuming nothing is.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>VASSAL 3.8.x (tested with 3.8.2) and a game module.</li>
+<li>Windows x64 (tested on Windows 11). No macOS build is published yet.</li>
+<li>Claude Desktop, to install the <code>.mcpb</code> extension. Claude Code can use the command-line tool instead.</li>
+</ul>
+
+<h2>Install, in short</h2>
+<ol>
+<li>Download the zip from the <a href="https://github.com/iriyak/mcp-bridge-for-vassal/releases/latest">latest release</a> and check its SHA-256:
+<pre>Get-FileHash .\vassal-mcp-plugin-&lt;version&gt;-win-x64.zip -Algorithm SHA256</pre>
+Compare the result with <code>SHA256SUMS</code> on the release page.</li>
+<li>Unzip it. Copy <code>plugin/vassal-mcp-bridge.vmdx</code> into <code>%APPDATA%\VASSAL\plugins</code> and restart VASSAL Player.</li>
+<li>In Claude Desktop, install the <code>.mcpb</code> file (Settings, Extensions), or register the server by hand. Restart Claude Desktop completely.</li>
+<li>Open a game in VASSAL Player and ask Claude what is on the map. Optionally import the two skills in <code>skills/</code>.</li>
+</ol>
+<p>The full guide is <code>INSTALL.md</code> inside the zip. <strong>It is in Japanese only for now.</strong> If you cannot read it, an Issue is welcome and a translation is on the list.</p>
+
+<h2>Please read before you try it</h2>
+<div class="warn">
+<ul>
+<li><strong>Beta software.</strong> It can move pieces and change labels in your game. Try it on a copy of a game first.</li>
+<li><strong>Unsigned executables.</strong> Windows SmartScreen may say "unknown publisher". Verify the SHA-256 and decide for yourself.</li>
+<li><strong>Optional HTTP entry</strong> (to use it from another PC on your LAN) is plain HTTP with a bearer token. Anyone who has the token can move pieces. Trusted LAN only; it is off by default.</li>
+<li><strong>Output language.</strong> Tool results and CLI output are Japanese for now.</li>
+</ul>
+</div>
+
+<h2>What has and has not been checked</h2>
+<table>
+<tr><th>Checked on real games</th><td>VASSAL 3.8.2, Windows 11, Air Power v1.00 and War of 1812 (v8). Moves, labels, buttons, journal, list completeness and paging. Online play with two players, with Air Power only: a label change reached both screens, and a write to a piece restricted to the other side was refused.</td></tr>
+<tr><th>Not checked</th><td>macOS. Loading a saved game and then paging lists. Heavy load. Other VASSAL versions. A client that speaks the newest MCP revision (2026-07-28) was only exercised with hand-made requests.</td></tr>
+</table>
+
+<h2>Feedback</h2>
+<p>Please open an <a href="https://github.com/iriyak/mcp-bridge-for-vassal/issues">Issue</a>. Useful details: the first lines of <code>BUILD-INFO.txt</code>, your Windows build, the output of <code>vassal-mcp-cli ping</code> and <code>vassal-mcp-cli info</code>, and which way you used it (Claude Desktop, Claude Code, HTTP). Do not paste your HTTP token.</p>
+
+<footer>
+<p>Unofficial. This project is not part of, made by, or endorsed by the VASSAL project; "VASSAL" is the name of that project. Game modules and their artwork belong to their publishers, and none are included. MIT License; see <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p>
+</footer>
+</main>
+</body>
+</html>
