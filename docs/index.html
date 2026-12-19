@@ -60,6 +60,7 @@ Compare the result with <code>SHA256SUMS</code> on the release page.</li>
 <ul>
 <li><strong>Beta software.</strong> It can move pieces and change labels in your game. Try it on a copy of a game first.</li>
 <li><strong>Unsigned executables.</strong> Windows SmartScreen may say "unknown publisher". Verify the SHA-256 and decide for yourself.</li>
+<li><strong>Antivirus check.</strong> On 2026-12-20 both executables were uploaded to VirusTotal. In each case 1 of 67 engines flagged the file (Gridinsoft, a generic heuristic name, <code>Trojan.Heur!.02044823</code>) and the other 66 reported nothing. Unsigned executables of this kind often trigger heuristic hits, but that is not proof either way: compare the SHA-256 and read the reports yourself: <a href="https://www.virustotal.com/gui/file/1e1d8550688464197e0440c78adf03fa97273e5b4af152cc2cae0b6781b8fcdf">server</a>, <a href="https://www.virustotal.com/gui/file/b0226d8082ae31609f4daee32c828bc92176ca4d119f05c5d31584de4a013132">CLI</a>.</li>
 <li><strong>Optional HTTP entry</strong> (to use it from another PC on your LAN) is plain HTTP with a bearer token. Anyone who has the token can move pieces. Trusted LAN only; it is off by default.</li>
 <li><strong>Output language.</strong> Tool results and CLI output are Japanese for now.</li>
 </ul>
