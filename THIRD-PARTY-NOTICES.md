@@ -27,5 +27,7 @@ For the full list with each license and for the corresponding source code, inclu
 - https://bun.com/docs/project/licensing
 - https://github.com/oven-sh/bun
 
+## The VASSAL name and game modules
+
 "VASSAL" is the name of a third-party project. This project is not part of VASSAL and is not endorsed by it.
 Game modules and their artwork belong to their publishers; none are included in this download.
