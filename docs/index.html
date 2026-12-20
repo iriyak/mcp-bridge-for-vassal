@@ -16,6 +16,10 @@ h2{font-size:1.25rem;margin:2.4rem 0 .6rem;padding-top:.4rem;border-top:1px soli
 p,li{max-width:42rem}
 a{color:var(--accent)}
 code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+figure.arch{margin:1.2rem 0;max-width:46rem}
+figure.arch a{display:block}
+figure.arch img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+figure.arch figcaption{font-size:.85rem;opacity:.8;margin-top:.3rem}
 pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;overflow-x:auto}
 .tag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 .6rem;font-size:.8rem;margin-right:.3rem}
 .lead{color:var(--mute);font-size:1.05rem}
@@ -55,6 +59,9 @@ html[data-lang="ja"] .en{display:none}
 <p>VASSAL の拡張(<code>.vmdx</code>)が、VASSAL Player の中で <code>127.0.0.1</code> にトークン付きのポートを開きます。MCP サーバー(Claude Desktop の拡張、またはコマンドラインツール)がそこに話しかけ、Claude は 24 個のツールでゲームを扱えます。操作は人が使うのと同じコードを通るので、オンライン対戦では他のプレイヤーにも、ふつうの移動と同じように見えます。</p>
 <p>一覧は自分の完全性(<code>complete</code>、<code>total</code>、<code>truncated</code>、古さの検査つきのページ送り)を自分で名乗ります。Claude は「欠けていない」と思い込まず、欠けているかもしれないことを知ることができます。</p>
 </div>
+
+<figure class="arch en" lang="en"><a href="architecture-en.png"><img src="architecture-en.png" alt="Architecture: three ways in — (1) Claude Desktop over MCP stdio, (2) an MCP host on another PC over Streamable HTTP, (3) the command-line tool directly — all reaching the same bridge inside VASSAL Player through a custom JSON-RPC-like protocol over TCP on 127.0.0.1."></a><figcaption>Three ways in: (1) MCP over stdio, (2) MCP over Streamable HTTP from another PC, (3) the command-line tool, which bypasses the MCP server. All end at the same bridge.</figcaption></figure>
+<figure class="arch ja" lang="ja"><a href="architecture-ja.png"><img src="architecture-ja.png" alt="構成図: 入口は 3 つ。① Claude Desktop から MCP over stdio、② 別の PC の MCP ホストから Streamable HTTP、③ コマンドラインツールから直接。いずれも 127.0.0.1 の TCP で、独自の JSON-RPC 風プロトコルにより VASSAL Player の中のブリッジに届く。"></a><figcaption>入口は 3 つ: ① MCP over stdio、② 別の PC から MCP over Streamable HTTP、③ MCP サーバーを通らないコマンドラインツール。どれも同じブリッジに届きます。</figcaption></figure>
 
 <h2><span class="en" lang="en">What you need</span><span class="ja" lang="ja">必要なもの</span></h2>
 <ul class="en" lang="en">
