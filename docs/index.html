@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCP Bridge for VASSAL</title>
+<title>MCP Bridge for VASSAL (Beta)</title>
 <meta name="description" content="Unofficial bridge that lets Claude look at and operate a running VASSAL game. Beta, Windows x64.">
 <style>
 :root{--bg:#fafaf7;--fg:#1d1d1b;--mute:#5d5d57;--line:#d9d8d0;--accent:#8a3b12;--card:#fff;--warn:#fff4e0}
@@ -21,6 +21,7 @@ figure.arch a{display:block}
 figure.arch img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
 figure.arch figcaption{font-size:.85rem;opacity:.8;margin-top:.3rem}
 pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;overflow-x:auto}
+.beta{display:inline-block;vertical-align:middle;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 .6rem;font-size:.9rem;font-weight:400;margin-left:.3rem}
 .tag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 .6rem;font-size:.8rem;margin-right:.3rem}
 .lead{color:var(--mute);font-size:1.05rem}
 .btn{display:inline-block;background:var(--accent);color:var(--bg);padding:.6rem 1.1rem;border-radius:6px;text-decoration:none;font-weight:600}
@@ -44,11 +45,19 @@ html[data-lang="ja"] .en{display:none}
 <button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
 </div>
 
-<p><span class="tag en" lang="en">Beta</span><span class="tag ja" lang="ja">ベータ</span><span class="tag">Windows x64</span><span class="tag en" lang="en">Unofficial</span><span class="tag ja" lang="ja">非公式</span></p>
-<h1>MCP Bridge for VASSAL</h1>
-<p class="lead en" lang="en">Let Claude look at, and operate, a VASSAL game that is running on your PC: list maps and pieces, take screenshots, read the game journal, move pieces, press toolbar buttons, change Text Labels.</p>
-<p class="lead ja" lang="ja">PC で動いている VASSAL のゲームを、Claude に見てもらい、操作してもらえます。マップと駒の一覧、スクリーンショット、ゲームのジャーナルの読み取り、駒の移動、ツールバーのボタン、Text Label の変更ができます。</p>
+<p><span class="tag">Windows x64</span><span class="tag en" lang="en">Unofficial</span><span class="tag ja" lang="ja">非公式</span></p>
+<h1>MCP Bridge for VASSAL <span class="beta">Beta</span></h1>
+<p class="lead en" lang="en">A companion for VASSAL players: Claude. Ask it about what is on your board, and let it make the moves for you if you like. Connect your own VASSAL to Claude and start talking.</p>
+<p class="lead ja" lang="ja">VASSAL の遊び手のための、Claude という相棒です。盤上のことを調べて答えてもらい、頼めば代わりに操作してもらえます。あなたの VASSAL を Claude につなぎ、対話を始めてください。</p>
 <p><a class="btn en" lang="en" href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">Download the release</a><a class="btn ja" lang="ja" href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">リリースをダウンロード</a></p>
+
+<h2><span class="en" lang="en">Why I made it</span><span class="ja" lang="ja">なぜ作ったか</span></h2>
+<div class="en" lang="en">
+<p>What I wanted is a personal assistant that knows VASSAL well, with Claude in that role (the knowledge comes from the skills in the package). I am not building a computer opponent. I am building an inspector for the live objects inside a running VASSAL, one that can also act, and I cut two interfaces out of it: MCP tools and a command-line tool. It is like a live inspector you can talk to: through Claude, VASSAL comes to you. Two things set this off: the Apple Knowledge Navigator video, and <a href="https://github.com/ahujasid/mcp-for-blender">Blender MCP</a>. I wanted the same for VASSAL. In practice that means it can list maps and pieces, take screenshots, read the game journal, move pieces, press toolbar buttons and change Text Labels.</p>
+</div>
+<div class="ja" lang="ja">
+<p>私が欲しかったのは、VASSAL をよく知っている自分専用のアシスタントを、Claude に務めてもらうことです(その知識は、パッケージに同梱の Skill が担います)。コンピュータ対戦相手を作っているのではありません。作っているのは、実行中の VASSAL の中にある生きたオブジェクトのインスペクター(操作もできます)で、その窓口として MCP ツールと CLI の 2 つを切り出しました。対話できるライブのインスペクターのように、Claude を通じて VASSAL のほうから自分に近づいてきてくれます。きっかけは、Apple の Knowledge Navigator のビデオと、<a href="https://github.com/ahujasid/mcp-for-blender">Blender MCP</a> です。同じものが VASSAL にも欲しいと思いました。できることは、マップと駒の一覧、スクリーンショット、ゲームのジャーナルの読み取り、駒の移動、ツールバーのボタン、Text Label の変更です。</p>
+</div>
 
 <h2><span class="en" lang="en">What it is</span><span class="ja" lang="ja">これは何か</span></h2>
 <div class="en" lang="en">
@@ -92,15 +101,15 @@ Compare the result with <code>SHA256SUMS</code> on the release page.</li>
 <li>Claude Desktop で <code>.mcpb</code> ファイルを入れます(設定の「拡張機能」)。手で登録してもかまいません。そのあと Claude Desktop を完全に終了して、起動し直します。</li>
 <li>VASSAL Player でゲームを開き、Claude に「マップに何がある?」と聞いてみます。<code>skills/</code> の 2 つの skill は、必要なら取り込みます。</li>
 </ol>
-<p class="en" lang="en">The full step-by-step guide is online in English: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a> (Windows). The zip of this release contains the Japanese version, <code>INSTALL.md</code>; later builds will contain both.</p>
-<p class="ja" lang="ja">手順の全文は英語版をオンラインで読めます: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a>(Windows)。日本語版の <code>INSTALL.md</code> は、このリリースの zip に入っています。次のビルドからは、zip に日英の両方が入ります。</p>
+<p class="en" lang="en">The full step-by-step guide is in the zip, in English (<code>INSTALL.en.md</code>) and Japanese (<code>INSTALL.md</code>). Both are also online: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a> (English), <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.md">INSTALL.md</a> (Japanese).</p>
+<p class="ja" lang="ja">手順の全文は、zip に英語版(<code>INSTALL.en.md</code>)と日本語版(<code>INSTALL.md</code>)の両方が入っています。どちらもオンラインでも読めます: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a>(英語)、<a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.md">INSTALL.md</a>(日本語)。</p>
 
 <h2><span class="en" lang="en">Please read before you try it</span><span class="ja" lang="ja">試す前に読んでください</span></h2>
 <div class="warn en" lang="en">
 <ul>
 <li><strong>Beta software.</strong> It can move pieces and change labels in your game. Try it on a copy of a game first.</li>
 <li><strong>Unsigned executables.</strong> Windows SmartScreen may say "unknown publisher". Verify the SHA-256 and decide for yourself.</li>
-<li><strong>Antivirus check.</strong> On 2026-12-20 both executables were uploaded to VirusTotal. In each case 1 of 67 engines flagged the file (Gridinsoft, a generic heuristic name, <code>Trojan.Heur!.02044823</code>) and the other 66 reported nothing. Unsigned executables of this kind often trigger heuristic hits, but that is not proof either way: compare the SHA-256 and read the reports yourself: <a href="https://www.virustotal.com/gui/file/1e1d8550688464197e0440c78adf03fa97273e5b4af152cc2cae0b6781b8fcdf">server</a>, <a href="https://www.virustotal.com/gui/file/b0226d8082ae31609f4daee32c828bc92176ca4d119f05c5d31584de4a013132">CLI</a>.</li>
+<li><strong>Antivirus check.</strong> On 2026-12-21 both executables were uploaded to VirusTotal. In each case only 1 of 67 engines flagged the file (Gridinsoft (no cloud), a generic heuristic name, <code>Trojan.Heur!.02A54023</code>) and the other 66 reported nothing. Unsigned executables of this kind often trigger heuristic hits, but that is not proof either way: compare the SHA-256 and read the reports yourself: <a href="https://www.virustotal.com/gui/file/fce121699273c74bd360e666d386afd770a3267b79e50fe5df052cddf888029e">server</a>, <a href="https://www.virustotal.com/gui/file/48dc0901db1c5472c3e5c282cd1ab47391ccae9306cde37c8ea2ab846c5e8691">CLI</a>.</li>
 <li><strong>Optional HTTP entry</strong> (to use it from another PC on your LAN) is plain HTTP with a bearer token. Anyone who has the token can move pieces. Trusted LAN only; it is off by default.</li>
 <li><strong>Output language.</strong> Tool results and CLI output are Japanese for now.</li>
 </ul>
@@ -109,7 +118,7 @@ Compare the result with <code>SHA256SUMS</code> on the release page.</li>
 <ul>
 <li><strong>ベータ版です。</strong>ゲームの駒を動かしたり、ラベルを変えたりできます。まずはゲームのコピーで試してください。</li>
 <li><strong>実行ファイルに署名はありません。</strong>Windows の SmartScreen が「発行元不明」と出すことがあります。SHA-256 を確かめたうえで、ご自身で判断してください。</li>
-<li><strong>ウイルス対策の確認。</strong>2026-12-20 に、2 つの実行ファイルを VirusTotal にアップロードしました。どちらも 67 エンジン中 1 つ(Gridinsoft、汎用のヒューリスティックの名前 <code>Trojan.Heur!.02044823</code>)が検出し、残りの 66 は何も報告しませんでした。署名のないこの種の実行ファイルは、ヒューリスティックで検出されがちですが、それがどちらの証拠にもなるわけではありません。SHA-256 を照合して、報告をご自身で読んでください: <a href="https://www.virustotal.com/gui/file/1e1d8550688464197e0440c78adf03fa97273e5b4af152cc2cae0b6781b8fcdf">server</a>、<a href="https://www.virustotal.com/gui/file/b0226d8082ae31609f4daee32c828bc92176ca4d119f05c5d31584de4a013132">CLI</a>。</li>
+<li><strong>ウイルス対策の確認。</strong>2026-12-21 に、2 つの実行ファイルを VirusTotal にアップロードしました。どちらも 67 エンジン中 1 つ(Gridinsoft (no cloud)、汎用のヒューリスティックの名前 <code>Trojan.Heur!.02A54023</code>)が検出し、残りの 66 は何も報告しませんでした。署名のないこの種の実行ファイルは、ヒューリスティックで検出されがちですが、それがどちらの証拠にもなるわけではありません。SHA-256 を照合して、報告をご自身で読んでください: <a href="https://www.virustotal.com/gui/file/fce121699273c74bd360e666d386afd770a3267b79e50fe5df052cddf888029e">server</a>、<a href="https://www.virustotal.com/gui/file/48dc0901db1c5472c3e5c282cd1ab47391ccae9306cde37c8ea2ab846c5e8691">CLI</a>。</li>
 <li><strong>任意の HTTP 入口</strong>(LAN 内の別の PC から使うため)は、Bearer トークンつきの平文の HTTP です。トークンを持つ人は駒を動かせます。信頼できる LAN だけで使ってください。既定ではオフです。</li>
 <li><strong>出力の言語。</strong>ツールの結果と CLI の出力は、今のところ日本語です。</li>
 </ul>
