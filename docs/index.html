@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 :root{--bg:#fafaf7;--fg:#1d1d1b;--mute:#5d5d57;--line:#d9d8d0;--accent:#8a3b12;--card:#fff;--warn:#fff4e0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#ecebe4;--mute:#a3a29a;--line:#3a3a35;--accent:#e8a070;--card:#1f1f1c;--warn:#2b2418}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI","Yu Gothic UI","Meiryo",sans-serif}
 main{max-width:46rem;margin:0 auto;padding:2.5rem 16px 4rem}
 h1{font-size:1.9rem;line-height:1.25;margin:0 0 .3rem}
 h2{font-size:1.25rem;margin:2.4rem 0 .6rem;padding-top:.4rem;border-top:1px solid var(--line)}
@@ -23,29 +23,53 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:6px;paddin
 .warn{background:var(--warn);border-left:4px solid var(--accent);padding:.7rem 1rem;border-radius:4px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{white-space:nowrap}
 footer{margin-top:3rem;color:var(--mute);font-size:.9rem}
+.langbar{display:flex;gap:.4rem;justify-content:flex-end;margin:0 0 1rem}
+.langbar button{font:inherit;font-size:.85rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.15rem .7rem;cursor:pointer}
+.langbar button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.ja{display:none}
+html[data-lang="ja"] .ja{display:revert}
+html[data-lang="ja"] .en{display:none}
 </style>
 </head>
 <body>
 <main>
-<p><span class="tag">Beta</span><span class="tag">Windows x64</span><span class="tag">Unofficial</span></p>
-<h1>MCP Bridge for VASSAL</h1>
-<p class="lead">Let Claude look at, and operate, a VASSAL game that is running on your PC: list maps and pieces, take screenshots, read the game journal, move pieces, press toolbar buttons, change Text Labels.</p>
-<p><a class="btn" href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">Download the release</a></p>
+<div class="langbar" role="group" aria-label="Language / 言語">
+<button type="button" data-set-lang="en" aria-pressed="true">English</button>
+<button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
+</div>
 
-<h2>What it is</h2>
+<p><span class="tag en" lang="en">Beta</span><span class="tag ja" lang="ja">ベータ</span><span class="tag">Windows x64</span><span class="tag en" lang="en">Unofficial</span><span class="tag ja" lang="ja">非公式</span></p>
+<h1>MCP Bridge for VASSAL</h1>
+<p class="lead en" lang="en">Let Claude look at, and operate, a VASSAL game that is running on your PC: list maps and pieces, take screenshots, read the game journal, move pieces, press toolbar buttons, change Text Labels.</p>
+<p class="lead ja" lang="ja">PC で動いている VASSAL のゲームを、Claude に見てもらい、操作してもらえます。マップと駒の一覧、スクリーンショット、ゲームのジャーナルの読み取り、駒の移動、ツールバーのボタン、Text Label の変更ができます。</p>
+<p><a class="btn en" lang="en" href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">Download the release</a><a class="btn ja" lang="ja" href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">リリースをダウンロード</a></p>
+
+<h2><span class="en" lang="en">What it is</span><span class="ja" lang="ja">これは何か</span></h2>
+<div class="en" lang="en">
 <p>A VASSAL extension (<code>.vmdx</code>) opens a token-protected port on <code>127.0.0.1</code> inside VASSAL Player. An MCP server (a Claude Desktop extension, or a command-line tool) talks to it, so Claude can use the game through 24 tools. Actions go through the same code paths a human uses, so in an online game other players see them like any other move.</p>
 <p>Lists describe their own completeness (<code>complete</code>, <code>total</code>, <code>truncated</code>, paging with a staleness check), so Claude can tell when something may be missing instead of assuming nothing is.</p>
+</div>
+<div class="ja" lang="ja">
+<p>VASSAL の拡張(<code>.vmdx</code>)が、VASSAL Player の中で <code>127.0.0.1</code> にトークン付きのポートを開きます。MCP サーバー(Claude Desktop の拡張、またはコマンドラインツール)がそこに話しかけ、Claude は 24 個のツールでゲームを扱えます。操作は人が使うのと同じコードを通るので、オンライン対戦では他のプレイヤーにも、ふつうの移動と同じように見えます。</p>
+<p>一覧は自分の完全性(<code>complete</code>、<code>total</code>、<code>truncated</code>、古さの検査つきのページ送り)を自分で名乗ります。Claude は「欠けていない」と思い込まず、欠けているかもしれないことを知ることができます。</p>
+</div>
 
-<h2>What you need</h2>
-<ul>
+<h2><span class="en" lang="en">What you need</span><span class="ja" lang="ja">必要なもの</span></h2>
+<ul class="en" lang="en">
 <li>VASSAL 3.8.x (tested with 3.8.2) and a game module.</li>
 <li>Windows x64 (tested on Windows 11). No macOS build is published yet.</li>
 <li>Claude Desktop, to install the <code>.mcpb</code> extension. Claude Code can use the command-line tool instead.</li>
 </ul>
+<ul class="ja" lang="ja">
+<li>VASSAL 3.8.x(3.8.2 で確認)と、ゲームのモジュール。</li>
+<li>Windows x64(Windows 11 で確認)。macOS 版はまだ公開していません。</li>
+<li><code>.mcpb</code> 拡張を入れるための Claude Desktop。Claude Code なら、代わりにコマンドラインツールを使えます。</li>
+</ul>
 
-<h2>Install, in short</h2>
-<ol>
+<h2><span class="en" lang="en">Install, in short</span><span class="ja" lang="ja">インストール(要点)</span></h2>
+<ol class="en" lang="en">
 <li>Download the zip from the <a href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">release page</a> and check its SHA-256:
 <pre>Get-FileHash .\vassal-mcp-plugin-&lt;version&gt;-win-x64.zip -Algorithm SHA256</pre>
 Compare the result with <code>SHA256SUMS</code> on the release page.</li>
@@ -53,10 +77,19 @@ Compare the result with <code>SHA256SUMS</code> on the release page.</li>
 <li>In Claude Desktop, install the <code>.mcpb</code> file (Settings, Extensions), or register the server by hand. Restart Claude Desktop completely.</li>
 <li>Open a game in VASSAL Player and ask Claude what is on the map. Optionally import the two skills in <code>skills/</code>.</li>
 </ol>
-<p>The full step-by-step guide is online in English: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a> (Windows). The zip of this release contains the Japanese version, <code>INSTALL.md</code>; later builds will contain both.</p>
+<ol class="ja" lang="ja">
+<li><a href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">リリースのページ</a>から zip をダウンロードし、SHA-256 を確かめます。
+<pre>Get-FileHash .\vassal-mcp-plugin-&lt;version&gt;-win-x64.zip -Algorithm SHA256</pre>
+結果を、リリースのページの <code>SHA256SUMS</code> と比べます。</li>
+<li>zip を展開します。<code>plugin/vassal-mcp-bridge.vmdx</code> を <code>%APPDATA%\VASSAL\plugins</code> に置き、VASSAL Player を再起動します。</li>
+<li>Claude Desktop で <code>.mcpb</code> ファイルを入れます(設定の「拡張機能」)。手で登録してもかまいません。そのあと Claude Desktop を完全に終了して、起動し直します。</li>
+<li>VASSAL Player でゲームを開き、Claude に「マップに何がある?」と聞いてみます。<code>skills/</code> の 2 つの skill は、必要なら取り込みます。</li>
+</ol>
+<p class="en" lang="en">The full step-by-step guide is online in English: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a> (Windows). The zip of this release contains the Japanese version, <code>INSTALL.md</code>; later builds will contain both.</p>
+<p class="ja" lang="ja">手順の全文は英語版をオンラインで読めます: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a>(Windows)。日本語版の <code>INSTALL.md</code> は、このリリースの zip に入っています。次のビルドからは、zip に日英の両方が入ります。</p>
 
-<h2>Please read before you try it</h2>
-<div class="warn">
+<h2><span class="en" lang="en">Please read before you try it</span><span class="ja" lang="ja">試す前に読んでください</span></h2>
+<div class="warn en" lang="en">
 <ul>
 <li><strong>Beta software.</strong> It can move pieces and change labels in your game. Try it on a copy of a game first.</li>
 <li><strong>Unsigned executables.</strong> Windows SmartScreen may say "unknown publisher". Verify the SHA-256 and decide for yourself.</li>
@@ -65,19 +98,63 @@ Compare the result with <code>SHA256SUMS</code> on the release page.</li>
 <li><strong>Output language.</strong> Tool results and CLI output are Japanese for now.</li>
 </ul>
 </div>
+<div class="warn ja" lang="ja">
+<ul>
+<li><strong>ベータ版です。</strong>ゲームの駒を動かしたり、ラベルを変えたりできます。まずはゲームのコピーで試してください。</li>
+<li><strong>実行ファイルに署名はありません。</strong>Windows の SmartScreen が「発行元不明」と出すことがあります。SHA-256 を確かめたうえで、ご自身で判断してください。</li>
+<li><strong>ウイルス対策の確認。</strong>2026-12-20 に、2 つの実行ファイルを VirusTotal にアップロードしました。どちらも 67 エンジン中 1 つ(Gridinsoft、汎用のヒューリスティックの名前 <code>Trojan.Heur!.02044823</code>)が検出し、残りの 66 は何も報告しませんでした。署名のないこの種の実行ファイルは、ヒューリスティックで検出されがちですが、それがどちらの証拠にもなるわけではありません。SHA-256 を照合して、報告をご自身で読んでください: <a href="https://www.virustotal.com/gui/file/1e1d8550688464197e0440c78adf03fa97273e5b4af152cc2cae0b6781b8fcdf">server</a>、<a href="https://www.virustotal.com/gui/file/b0226d8082ae31609f4daee32c828bc92176ca4d119f05c5d31584de4a013132">CLI</a>。</li>
+<li><strong>任意の HTTP 入口</strong>(LAN 内の別の PC から使うため)は、Bearer トークンつきの平文の HTTP です。トークンを持つ人は駒を動かせます。信頼できる LAN だけで使ってください。既定ではオフです。</li>
+<li><strong>出力の言語。</strong>ツールの結果と CLI の出力は、今のところ日本語です。</li>
+</ul>
+</div>
 
-<h2>What has and has not been checked</h2>
+<h2><span class="en" lang="en">What has and has not been checked</span><span class="ja" lang="ja">確認したこと・していないこと</span></h2>
 <table>
-<tr><th>Checked on real games</th><td>VASSAL 3.8.2, Windows 11, Air Power v1.00 and War of 1812 (v8). Moves, labels, buttons, journal, list completeness and paging. Online play with two players, with Air Power only: a label change reached both screens, and a write to a piece restricted to the other side was refused.</td></tr>
-<tr><th>Not checked</th><td>macOS. Loading a saved game and then paging lists. Heavy load. Other VASSAL versions. A client that speaks the newest MCP revision (2026-07-28) was only exercised with hand-made requests.</td></tr>
+<tr><th><span class="en" lang="en">Checked on real games</span><span class="ja" lang="ja">実機で確認</span></th><td><div class="en" lang="en">VASSAL 3.8.2, Windows 11, Air Power v1.00 and War of 1812 (v8). Moves, labels, buttons, journal, list completeness and paging. Online play with two players, with Air Power only: a label change reached both screens, and a write to a piece restricted to the other side was refused.</div><div class="ja" lang="ja">VASSAL 3.8.2、Windows 11、Air Power v1.00 と War of 1812(v8)。移動、ラベル、ボタン、ジャーナル、一覧の完全性とページ送り。2 人のオンライン対戦は Air Power のみ: ラベルの変更は両方の画面に届き、相手の陣営に限定された駒への書き込みは拒否されました。</div></td></tr>
+<tr><th><span class="en" lang="en">Not checked</span><span class="ja" lang="ja">未確認</span></th><td><div class="en" lang="en">macOS. Loading a saved game and then paging lists. Heavy load. Other VASSAL versions. A client that speaks the newest MCP revision (2026-07-28) was only exercised with hand-made requests.</div><div class="ja" lang="ja">macOS。保存ゲームを読み込んだあとの一覧のページ送り。高い負荷。ほかの VASSAL の版。最新の MCP の版(2026-07-28)を話すクライアントは、手作りのリクエストで試しただけです。</div></td></tr>
 </table>
 
-<h2>Feedback</h2>
-<p>Please open an <a href="https://github.com/iriyak/mcp-bridge-for-vassal/issues">Issue</a>. Useful details: the first lines of <code>BUILD-INFO.txt</code>, your Windows build, the output of <code>vassal-mcp-cli ping</code> and <code>vassal-mcp-cli info</code>, and which way you used it (Claude Desktop, Claude Code, HTTP). Do not paste your HTTP token.</p>
+<h2><span class="en" lang="en">Feedback</span><span class="ja" lang="ja">フィードバック</span></h2>
+<p class="en" lang="en">Please open an <a href="https://github.com/iriyak/mcp-bridge-for-vassal/issues">Issue</a>. Useful details: the first lines of <code>BUILD-INFO.txt</code>, your Windows build, the output of <code>vassal-mcp-cli ping</code> and <code>vassal-mcp-cli info</code>, and which way you used it (Claude Desktop, Claude Code, HTTP). Do not paste your HTTP token.</p>
+<p class="ja" lang="ja"><a href="https://github.com/iriyak/mcp-bridge-for-vassal/issues">Issue</a> を立ててください。あると助かる情報: <code>BUILD-INFO.txt</code> の最初の数行、Windows のビルド、<code>vassal-mcp-cli ping</code> と <code>vassal-mcp-cli info</code> の出力、使い方(Claude Desktop、Claude Code、HTTP)。HTTP のトークンは貼らないでください。日本語でも英語でもかまいません。</p>
 
 <footer>
-<p>Unofficial. This project is not part of, made by, or endorsed by the VASSAL project; "VASSAL" is the name of that project. Game modules and their artwork belong to their publishers, and none are included. MIT License (<a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/LICENSE">LICENSE</a>); see also the <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p>
+<p class="en" lang="en">Unofficial. This project is not part of, made by, or endorsed by the VASSAL project; "VASSAL" is the name of that project. Game modules and their artwork belong to their publishers, and none are included. MIT License (<a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/LICENSE">LICENSE</a>); see also the <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p>
+<p class="ja" lang="ja">非公式です。このプロジェクトは VASSAL プロジェクトの一部ではなく、VASSAL プロジェクトが作ったものでも、承認したものでもありません。「VASSAL」はそのプロジェクトの名前です。ゲームのモジュールとその図版は、それぞれの出版社のものです。同梱していません。MIT License(<a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/LICENSE">LICENSE</a>)。<a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/THIRD-PARTY-NOTICES.md">third-party notices</a> も参照してください。</p>
 </footer>
 </main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var titles = { en: 'MCP Bridge for VASSAL', ja: 'MCP Bridge for VASSAL(VASSAL 用 MCP ブリッジ)' };
+  var descs = {
+    en: 'Unofficial bridge that lets Claude look at and operate a running VASSAL game. Beta, Windows x64.',
+    ja: 'Claude が、動いている VASSAL のゲームを見て操作できるようにする非公式のブリッジ。ベータ版、Windows x64。'
+  };
+  function set(lang, save) {
+    if (lang !== 'en' && lang !== 'ja') lang = 'en';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    document.title = titles[lang];
+    var m = document.querySelector('meta[name="description"]');
+    if (m) m.setAttribute('content', descs[lang]);
+    var bs = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    }
+    if (save) { try { localStorage.setItem('mbv-lang', lang); } catch (e) {} }
+  }
+  var bs = document.querySelectorAll('[data-set-lang]');
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].addEventListener('click', function () { set(this.getAttribute('data-set-lang'), true); });
+  }
+  var q = /[?&]lang=(en|ja)\b/.exec(location.search);
+  var h = /^#(en|ja)$/.exec(location.hash);
+  var saved = null;
+  try { saved = localStorage.getItem('mbv-lang'); } catch (e) {}
+  var nav = (navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
+  set((q && q[1]) || (h && h[1]) || saved || nav, false);
+})();
+</script>
 </body>
 </html>
