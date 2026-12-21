@@ -37,10 +37,21 @@ footer{margin-top:3rem;color:var(--mute);font-size:.9rem}
 html[data-lang="ja"] .ja{display:revert}
 html[data-lang="ja"] .btn.ja,html[data-lang="ja"] .tag.ja{display:inline-block}
 html[data-lang="ja"] .en{display:none}
+main.wide{max-width:1000px}
+.faq{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start;margin-top:3rem}
+.toc{position:sticky;top:1.5rem;display:flex;flex-direction:column;gap:.1rem;border-left:2px solid var(--line)}
+.toc a{display:block;padding:.35rem .9rem;color:var(--mute);text-decoration:none;margin-left:-2px;border-left:2px solid transparent;font-size:.95rem}
+.toc a:hover{color:var(--fg)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.toc a .ja{display:none}
+html[data-lang="ja"] .toc a .ja{display:inline}
+.faq-body h2:first-child{margin-top:0;border-top:0}
+.faq-body h2{scroll-margin-top:1rem}
+@media (max-width:820px){.faq{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:.3rem;border-left:0;margin-bottom:1rem}.toc a{border:1px solid var(--line);border-radius:6px;margin:0;padding:.2rem .7rem}.toc a.active{border-color:var(--accent)}}
 </style>
 </head>
 <body>
-<main>
+<main class="wide">
 <div class="langbar" role="group" aria-label="Language / 言語">
 <button type="button" data-set-lang="en" aria-pressed="true">English</button>
 <button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
@@ -52,7 +63,19 @@ html[data-lang="ja"] .en{display:none}
 <p class="lead ja" lang="ja">Claude を VASSAL につなぐと、遊びの相棒になります。盤上のことを調べて答えてもらい、頼めば代わりに操作してもらえます。コンピュータ対戦相手でも、エミュレーターでも、VASSAL の代わりでもありません。</p>
 <p><a class="btn en" lang="en" href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">Download the release</a><a class="btn ja" lang="ja" href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">リリースをダウンロード</a></p>
 
-<h2><span class="en" lang="en">What it is</span><span class="ja" lang="ja">これは何か</span></h2>
+<div class="faq">
+<nav class="toc" aria-label="Sections">
+<a href="#what"><span class="en" lang="en">What it is</span><span class="ja" lang="ja">これは何か</span></a>
+<a href="#whatnot"><span class="en" lang="en">What it is not</span><span class="ja" lang="ja">これではないもの</span></a>
+<a href="#why"><span class="en" lang="en">Why I made it</span><span class="ja" lang="ja">なぜ作ったか</span></a>
+<a href="#how"><span class="en" lang="en">How it works</span><span class="ja" lang="ja">しくみ</span></a>
+<a href="#need"><span class="en" lang="en">What you need</span><span class="ja" lang="ja">必要なもの</span></a>
+<a href="#install"><span class="en" lang="en">Install, in short</span><span class="ja" lang="ja">インストール(要点)</span></a>
+<a href="#read"><span class="en" lang="en">Please read before you try it</span><span class="ja" lang="ja">試す前に読んでください</span></a>
+<a href="#feedback"><span class="en" lang="en">Feedback</span><span class="ja" lang="ja">フィードバック</span></a>
+</nav>
+<div class="faq-body">
+<h2 id="what"><span class="en" lang="en">What it is</span><span class="ja" lang="ja">これは何か</span></h2>
 <div class="en" lang="en">
 <p>MCP Bridge for VASSAL is an unofficial plugin that lets an AI assistant you choose (Claude) look at your running VASSAL game and, when you ask, do what you could do by hand: list maps and pieces, take screenshots, read the game journal, move pieces, press toolbar buttons and change Text Labels. Think of a well-read helper looking over your shoulder, not the person across the table.</p>
 </div>
@@ -60,7 +83,7 @@ html[data-lang="ja"] .en{display:none}
 <p>MCP Bridge for VASSAL は、あなたが選んだ AI アシスタント(Claude)が、動いている VASSAL のゲームを見られるようにし、頼まれれば、手でできることを代わりにしてくれる、非公式のプラグインです。マップと駒の一覧、スクリーンショット、ゲームのジャーナルの読み取り、駒の移動、ツールバーのボタン、Text Label の変更ができます。向かいに座る相手ではなく、肩越しにのぞいてくれる、物知りな助手だと考えてください。</p>
 </div>
 
-<h2><span class="en" lang="en">What it is not</span><span class="ja" lang="ja">これではないもの</span></h2>
+<h2 id="whatnot"><span class="en" lang="en">What it is not</span><span class="ja" lang="ja">これではないもの</span></h2>
 <ul class="en" lang="en">
 <li>Not a computer opponent. It plays no side and chooses no moves of its own; you stay the player.</li>
 <li>Not an emulator, and not a replacement for VASSAL. It runs inside the VASSAL Player you already use, with your own modules and saved games.</li>
@@ -78,7 +101,7 @@ html[data-lang="ja"] .en{display:none}
 <p class="en" lang="en">More on safety, data, hidden information, and what was tested and what was not: see the <a href="faq.html">FAQ</a>.</p>
 <p class="ja" lang="ja">安全性、データの行き先、隠れた情報、確認したこと・していないことは、<a href="faq.html?lang=ja">FAQ</a> を参照してください。</p>
 
-<h2><span class="en" lang="en">Why I made it</span><span class="ja" lang="ja">なぜ作ったか</span></h2>
+<h2 id="why"><span class="en" lang="en">Why I made it</span><span class="ja" lang="ja">なぜ作ったか</span></h2>
 <div class="en" lang="en">
 <p>What I wanted is a personal assistant that knows VASSAL well, with Claude in that role (the knowledge comes from the skills in the package). I am not building a computer opponent. I am building an inspector for the live objects inside a running VASSAL, one that can also act, and I cut two interfaces out of it: MCP tools and a command-line tool. It is like a live inspector you can talk to: through Claude, VASSAL comes to you. Two things set this off: the Apple Knowledge Navigator video, and <a href="https://github.com/ahujasid/mcp-for-blender">Blender MCP</a>. I wanted the same for VASSAL.</p>
 <p>I built it together with Claude: I decided what to build and tested it by hand on real games. I would rather show you what was checked, and what was not (see the <a href="faq.html">FAQ</a>), than ask you to trust it.</p>
@@ -88,7 +111,7 @@ html[data-lang="ja"] .en{display:none}
 <p>Claude と一緒に作りました。何を作るかは私が決め、実際のゲームで手で試しました。信用してほしいと頼むより、何を確かめ、何を確かめていないか(<a href="faq.html?lang=ja">FAQ</a> を参照)をお見せしたいと思っています。</p>
 </div>
 
-<h2><span class="en" lang="en">How it works</span><span class="ja" lang="ja">しくみ</span></h2>
+<h2 id="how"><span class="en" lang="en">How it works</span><span class="ja" lang="ja">しくみ</span></h2>
 <div class="en" lang="en">
 <p>The Bridge, a VASSAL plugin (<code>.vmdx</code>), opens a token-protected port on <code>127.0.0.1</code> inside VASSAL Player. The MCP server (packaged as a Claude Desktop extension) and the CLI (a command-line tool) talk to it, so Claude can use the game through 24 MCP tools. Actions go through the same code paths a human uses, so in an online game other players see them like any other move: your opponent cannot tell them from your own. If you use it in a game against someone, I suggest telling them.</p>
 <p>An AI can easily mistake a cut-off list for the whole list, and then act as if the missing pieces do not exist. To prevent that, every list the bridge returns says whether it is complete, and if it was cut off, how many items there are in total. Claude can then tell "nothing more" from "there is more I have not seen", and ask for the rest.</p>
@@ -101,7 +124,7 @@ html[data-lang="ja"] .en{display:none}
 <figure class="arch en" lang="en"><a href="architecture-en.png"><img src="architecture-en.png" alt="Architecture: three ways in — (1) Claude Desktop over MCP stdio, (2) an MCP host on another PC over Streamable HTTP, (3) the command-line tool directly — all reaching the same bridge inside VASSAL Player through a custom JSON-RPC-like protocol over TCP on 127.0.0.1."></a><figcaption>Three ways in: (1) MCP over stdio, (2) MCP over Streamable HTTP from another PC, (3) the command-line tool, which bypasses the MCP server. All end at the same bridge.</figcaption></figure>
 <figure class="arch ja" lang="ja"><a href="architecture-ja.png"><img src="architecture-ja.png" alt="構成図: 入口は 3 つ。① Claude Desktop から MCP over stdio、② 別の PC の MCP ホストから Streamable HTTP、③ コマンドラインツールから直接。いずれも 127.0.0.1 の TCP で、独自の JSON-RPC 風プロトコルにより VASSAL Player の中のブリッジに届く。"></a><figcaption>入口は 3 つ: ① MCP over stdio、② 別の PC から MCP over Streamable HTTP、③ MCP サーバーを通らないコマンドラインツール。どれも同じブリッジに届きます。</figcaption></figure>
 
-<h2><span class="en" lang="en">What you need</span><span class="ja" lang="ja">必要なもの</span></h2>
+<h2 id="need"><span class="en" lang="en">What you need</span><span class="ja" lang="ja">必要なもの</span></h2>
 <ul class="en" lang="en">
 <li>VASSAL 3.8.x (tested with 3.8.2 up to 0.5.0-beta3; 0.5.0-beta4 tested with 3.8.4) and a game module.</li>
 <li>Windows x64 (tested on Windows 11). No macOS build is published yet.</li>
@@ -113,7 +136,7 @@ html[data-lang="ja"] .en{display:none}
 <li><code>.mcpb</code> 拡張を入れるための Claude Desktop。Claude Code なら、代わりにコマンドラインツールを使えます。</li>
 </ul>
 
-<h2><span class="en" lang="en">Install, in short</span><span class="ja" lang="ja">インストール(要点)</span></h2>
+<h2 id="install"><span class="en" lang="en">Install, in short</span><span class="ja" lang="ja">インストール(要点)</span></h2>
 <ol class="en" lang="en">
 <li>Download the zip from the <a href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">release page</a> and check its SHA-256:
 <pre>Get-FileHash .\vassal-mcp-plugin-&lt;version&gt;-win-x64.zip -Algorithm SHA256</pre>
@@ -135,14 +158,14 @@ Compare the result with <code>SHA256SUMS</code> on the release page.</li>
 <p class="en" lang="en">The full step-by-step guide is in the zip, in English (<code>INSTALL.en.md</code>) and Japanese (<code>INSTALL.md</code>). Both are also online: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a> (English), <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.md">INSTALL.md</a> (Japanese).</p>
 <p class="ja" lang="ja">手順の全文は、zip に英語版(<code>INSTALL.en.md</code>)と日本語版(<code>INSTALL.md</code>)の両方が入っています。どちらもオンラインでも読めます: <a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a>(英語)、<a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.md">INSTALL.md</a>(日本語)。</p>
 
-<h2><span class="en" lang="en">Please read before you try it</span><span class="ja" lang="ja">試す前に読んでください</span></h2>
+<h2 id="read"><span class="en" lang="en">Please read before you try it</span><span class="ja" lang="ja">試す前に読んでください</span></h2>
 <div class="warn en" lang="en">
 <ul>
 <li><strong>Beta software.</strong> Some features are not supported yet, and later versions may make breaking changes (tool names, arguments, output formats and settings may change without a compatibility layer).</li>
 <li><strong>Unsigned executables.</strong> Windows SmartScreen may say "unknown publisher". Verify the SHA-256 and decide for yourself.</li>
 <li><strong>Antivirus check.</strong> On 2026-12-21 both executables were uploaded to VirusTotal. In each case only 1 of 67 engines flagged the file (Gridinsoft (no cloud), a generic heuristic name, <code>Trojan.Heur!.02A54023</code>) and the other 66 reported nothing. Unsigned executables of this kind often trigger heuristic hits, but that is not proof either way: compare the SHA-256 and read the reports yourself: <a href="https://www.virustotal.com/gui/file/fce121699273c74bd360e666d386afd770a3267b79e50fe5df052cddf888029e">server</a>, <a href="https://www.virustotal.com/gui/file/48dc0901db1c5472c3e5c282cd1ab47391ccae9306cde37c8ea2ab846c5e8691">CLI</a>.</li>
 <li><strong>Optional HTTP entry</strong> (to use it from another PC on your LAN) is plain HTTP with a bearer token. Anyone who has the token can move pieces. Trusted LAN only; it is off by default.</li>
-<li><strong>Where your game data goes.</strong> The bridge inside VASSAL listens only on your own computer (127.0.0.1) and requires a token. It sends nothing anywhere by itself. What the assistant reads (piece lists, screenshots, the game log) goes to the AI service you connected, here Claude, under that service's terms, as if you had pasted it into a chat.</li>
+<li><strong>Where your game data goes.</strong> What the assistant reads (piece lists, screenshots, the game log) goes to the AI service you connected, here Claude, under that service's terms, as if you had pasted it into a chat. The bridge itself sends nothing anywhere. Details are in the <a href="faq.html#safety">FAQ</a>.</li>
 <li><strong>Output language.</strong> Tool results and CLI output are Japanese for now.</li>
 </ul>
 </div>
@@ -152,14 +175,17 @@ Compare the result with <code>SHA256SUMS</code> on the release page.</li>
 <li><strong>実行ファイルに署名はありません。</strong>Windows の SmartScreen が「発行元不明」と出すことがあります。SHA-256 を確かめたうえで、ご自身で判断してください。</li>
 <li><strong>ウイルス対策の確認。</strong>2026-12-21 に、2 つの実行ファイルを VirusTotal にアップロードしました。どちらも 67 エンジン中 1 つ(Gridinsoft (no cloud)、汎用のヒューリスティックの名前 <code>Trojan.Heur!.02A54023</code>)が検出し、残りの 66 は何も報告しませんでした。署名のないこの種の実行ファイルは、ヒューリスティックで検出されがちですが、それがどちらの証拠にもなるわけではありません。SHA-256 を照合して、報告をご自身で読んでください: <a href="https://www.virustotal.com/gui/file/fce121699273c74bd360e666d386afd770a3267b79e50fe5df052cddf888029e">server</a>、<a href="https://www.virustotal.com/gui/file/48dc0901db1c5472c3e5c282cd1ab47391ccae9306cde37c8ea2ab846c5e8691">CLI</a>。</li>
 <li><strong>任意の HTTP 入口</strong>(LAN 内の別の PC から使うため)は、Bearer トークンつきの平文の HTTP です。トークンを持つ人は駒を動かせます。信頼できる LAN だけで使ってください。既定ではオフです。</li>
-<li><strong>ゲームのデータの行き先。</strong>VASSAL の中のブリッジは、あなた自身のコンピューター(127.0.0.1)だけで待ち受け、トークンを要求します。ブリッジ自身は、どこにも送りません。アシスタントが読んだ内容(駒の一覧、スクリーンショット、ゲームのログ)は、つないだ AI サービス(ここでは Claude)に、そのサービスの規約のもとで渡ります。チャットに貼ったのと同じ扱いです。</li>
+<li><strong>ゲームのデータの行き先。</strong>アシスタントが読んだ内容(駒の一覧、スクリーンショット、ゲームのログ)は、つないだ AI サービス(ここでは Claude)に、そのサービスの規約のもとで渡ります。チャットに貼ったのと同じ扱いです。ブリッジ自身は、どこにも送りません。詳しくは <a href="faq.html?lang=ja#safety">FAQ</a> を参照してください。</li>
 <li><strong>出力の言語。</strong>ツールの結果と CLI の出力は、今のところ日本語です。</li>
 </ul>
 </div>
 
-<h2><span class="en" lang="en">Feedback</span><span class="ja" lang="ja">フィードバック</span></h2>
+<h2 id="feedback"><span class="en" lang="en">Feedback</span><span class="ja" lang="ja">フィードバック</span></h2>
 <p class="en" lang="en">Please open an <a href="https://github.com/iriyak/mcp-bridge-for-vassal/issues">Issue</a>. Useful details: the first lines of <code>BUILD-INFO.txt</code>, your Windows build, the output of <code>vassal-mcp-cli ping</code> and <code>vassal-mcp-cli info</code>, and which way you used it (Claude Desktop, Claude Code, HTTP). Do not paste your HTTP token.</p>
 <p class="ja" lang="ja"><a href="https://github.com/iriyak/mcp-bridge-for-vassal/issues">Issue</a> を立ててください。あると助かる情報: <code>BUILD-INFO.txt</code> の最初の数行、Windows のビルド、<code>vassal-mcp-cli ping</code> と <code>vassal-mcp-cli info</code> の出力、使い方(Claude Desktop、Claude Code、HTTP)。HTTP のトークンは貼らないでください。日本語でも英語でもかまいません。</p>
+
+</div>
+</div>
 
 <footer>
 <p class="en" lang="en">GitHub repository (releases, issues, install guides): <a href="https://github.com/iriyak/mcp-bridge-for-vassal">iriyak/mcp-bridge-for-vassal</a>. It holds no source code: the source is not published at the moment, because I am still experimenting with the concept. I plan to publish it later.</p>
@@ -200,6 +226,24 @@ Compare the result with <code>SHA256SUMS</code> on the release page.</li>
   var nav = (navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
   set((q && q[1]) || (h && h[1]) || saved || nav, false);
 })();
+  (function () {
+    var links = document.querySelectorAll('.toc a');
+    var heads = [];
+    for (var i = 0; i < links.length; i++) {
+      var h = document.getElementById(links[i].getAttribute('href').slice(1));
+      if (h) heads.push([links[i], h]);
+    }
+    function upd() {
+      var cur = heads[0];
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i][1].getBoundingClientRect().top <= window.innerHeight * 0.3) cur = heads[i];
+      }
+      for (var j = 0; j < heads.length; j++) heads[j][0].classList.toggle('active', heads[j] === cur);
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  })();
 </script>
 </body>
 </html>
