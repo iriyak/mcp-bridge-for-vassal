@@ -11,6 +11,7 @@ Built together with Claude: I decided what to build and tested it by hand on rea
 > Game modules belong to their publishers.
 
 - **Guide page:** https://iriyak.github.io/mcp-bridge-for-vassal/
+- **FAQ (safety, data, network traffic, what was tested):** https://iriyak.github.io/mcp-bridge-for-vassal/faq.html
 - **Download:** [release page](https://github.com/iriyak/mcp-bridge-for-vassal/releases)
   (check the SHA-256 in `SHA256SUMS`)
 - **Feedback / bugs:** [Issues](https://github.com/iriyak/mcp-bridge-for-vassal/issues)
@@ -34,7 +35,7 @@ Built together with Claude: I decided what to build and tested it by hand on rea
 
 ## Status and limits (honest list)
 
-- Tested with VASSAL 3.8.2 (up to beta3) and 3.8.4 (beta4, War of 1812 only) on Windows 11, with the Air Power v1.00 and War of 1812 modules.
+- Tested with VASSAL 3.8.2 (up to 0.5.0-beta3) and 3.8.4 (0.5.0-beta4, War of 1812 only) on Windows 11, with the Air Power v1.00 and War of 1812 modules.
   Online play with two players was checked with both: Air Power (Blue and Red sides) and War of 1812.
 - Tool results and the CLI output are in Japanese for now. Tool descriptions and the settings labels of the Claude Desktop extension are in English. The zip contains both `INSTALL.md` (Japanese) and `INSTALL.en.md` (English).
 - The executables are not code-signed. Windows SmartScreen may warn you.
@@ -42,7 +43,7 @@ Built together with Claude: I decided what to build and tested it by hand on rea
   Use it on a trusted LAN only.
 - No macOS build is published yet.
 - Your opponent cannot tell a move made through the bridge from your own move. If you use it in a game against someone, I suggest telling them.
-- What the assistant reads (piece lists, screenshots, the game log) goes to the AI service you connected, here Claude. The bridge itself listens only on 127.0.0.1 (checked by searching the source, not by monitoring traffic).
+- What the assistant reads (piece lists, screenshots, the game log) goes to the AI service you connected, here Claude. The bridge itself listens only on 127.0.0.1.
 - The source code is not published at the moment, because I am still experimenting with the concept. I plan to publish it later. This repository holds the downloads, the install guides and the issue tracker.
 
 ## License

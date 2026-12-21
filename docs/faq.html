@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - MCP Bridge for VASSAL</title>
+<meta name="description" content="Frequently asked questions about MCP Bridge for VASSAL: safety, data and network traffic, hidden information, what was tested.">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mute:#5d5d57;--line:#d9d8d0;--accent:#8a3b12;--card:#fff;--warn:#fff4e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--fg:#ecebe4;--mute:#a3a29a;--line:#3a3a35;--accent:#e8a070;--card:#1f1f1c;--warn:#2b2418}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.65 system-ui,-apple-system,"Segoe UI","Yu Gothic UI","Meiryo",sans-serif}
+main{max-width:736px;margin:0 auto;padding:2.5rem 16px 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .3rem}
+h2{font-size:1.25rem;margin:2.4rem 0 .6rem;padding-top:.4rem;border-top:1px solid var(--line)}
+p,li{max-width:672px}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+figure.arch{margin:1.2rem 0;max-width:736px}
+figure.arch a{display:block}
+figure.arch img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+figure.arch figcaption{font-size:.85rem;opacity:.8;margin-top:.3rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;overflow-x:auto}
+.beta{display:inline-block;vertical-align:middle;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 .6rem;font-size:.9rem;font-weight:400;margin-left:.3rem}
+.tag{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 .6rem;font-size:.8rem;margin-right:.3rem}
+.lead{color:var(--mute);font-size:1.05rem}
+.btn{display:inline-block;min-width:240px;text-align:center;background:var(--accent);color:var(--bg);padding:10px 18px;font-size:16px;line-height:26px;border-radius:6px;text-decoration:none;font-weight:600}
+.warn{background:var(--warn);border-left:4px solid var(--accent);padding:.7rem 1rem;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+footer{margin-top:3rem;color:var(--mute);font-size:.9rem}
+.langbar{display:flex;gap:.4rem;justify-content:flex-end;margin:0 0 1rem}
+.langbar button{font:inherit;font-size:.85rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.15rem .7rem;cursor:pointer}
+.langbar button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.ja{display:none}
+html[data-lang="ja"] .ja{display:revert}
+html[data-lang="ja"] .btn.ja,html[data-lang="ja"] .tag.ja{display:inline-block}
+html[data-lang="ja"] .en{display:none}
+h3{font-size:1.05rem;margin:1.6rem 0 .3rem}
+</style>
+</head>
+<body>
+<main>
+<div class="langbar" role="group" aria-label="Language / 言語">
+<button type="button" data-set-lang="en" aria-pressed="true">English</button>
+<button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
+</div>
+<p><a href="index.html"><span class="en" lang="en">&larr; Guide page</span><span class="ja" lang="ja">&larr; ガイドページ</span></a></p>
+<h1>FAQ</h1>
+<p class="lead en" lang="en">MCP Bridge for VASSAL (unofficial, beta). Safety questions come first.</p>
+<p class="lead ja" lang="ja">MCP Bridge for VASSAL(非公式、ベータ版)。安全性の質問を先に並べています。</p>
+<h2><span class="en" lang="en">Safety</span><span class="ja" lang="ja">安全性</span></h2>
+<h3><span class="en" lang="en">Is there outbound traffic?</span><span class="ja" lang="ja">外向きの通信はありますか?</span></h3>
+<div class="en" lang="en"><p>The bridge itself sends nothing to the internet, as far as I could determine. Inside VASSAL Player it listens only on <code>127.0.0.1</code> (your own computer, a random port) and requires a token. The MCP server and the command-line tool connect only to that local port. The optional HTTP entry listens only if you turn it on, on the IP address you name, and it refuses <code>0.0.0.0</code>.</p>
+<p>How I checked: I searched the source of the extension (Java) and of the MCP server and CLI (TypeScript) for network calls (HTTP clients, sockets, URLs, telemetry, update checks). The only network code is the local listener and the local connections described above. This was a source search, <strong>not</strong> traffic monitoring. Because the source is not published yet, you cannot verify it yourself for now; once it is published, anyone can. I did not audit third-party code bundled in the executables (the runtime and the MCP library), and VASSAL itself has its own network use (online play, update checks) that is unrelated to this project.</p>
+<p>What the assistant reads (piece lists, screenshots, the game log) goes to the AI service you connected, Claude, under its terms, as if you had pasted it into a chat. That connection is made by Claude Desktop or Claude Code, not by the bridge. If you want to see for yourself, Windows Resource Monitor (Network tab) or <code>netstat -ano</code> shows which processes have connections; this is general Windows guidance, I have not recorded results with it.</p></div>
+<div class="ja" lang="ja"><p>確かめられた範囲では、ブリッジ自身がインターネットに送るものはありません。VASSAL Player の中のブリッジは、<code>127.0.0.1</code>(あなた自身のコンピューター、ポートは毎回ランダム)だけで待ち受け、トークンを要求します。MCP サーバーとコマンドラインツールは、そのローカルのポートにだけ接続します。任意の HTTP 入口は、オンにしたときだけ、指定した IP アドレスで待ち受け、<code>0.0.0.0</code> は受け付けません。</p>
+<p>確認の方法: 拡張(Java)と、MCP サーバーおよび CLI(TypeScript)のソースを、ネットワークの呼び出し(HTTP クライアント、ソケット、URL、テレメトリ、更新チェック)について検索しました。ネットワークに関するコードは、上に書いたローカルの待ち受けと接続だけでした。これはソースの検索であり、<strong>通信を監視して確かめたものではありません</strong>。ソースはまだ公開していないので、今はご自身で検証できません。公開すれば、どなたでも検証できます。実行ファイルに同梱されているサードパーティのコード(ランタイムと MCP ライブラリ)は調べていません。また VASSAL 自体にも、このプロジェクトとは別に、独自の通信(オンライン対戦、更新チェック)があります。</p>
+<p>アシスタントが読んだ内容(駒の一覧、スクリーンショット、ゲームのログ)は、つないだ AI サービス(Claude)に、そのサービスの規約のもとで渡ります。チャットに貼ったのと同じ扱いです。その接続を行うのは Claude Desktop や Claude Code で、ブリッジではありません。ご自身で見たい場合は、Windows のリソースモニター(ネットワークのタブ)や <code>netstat -ano</code> で、どのプロセスが接続しているか見られます。これは Windows の一般的な使い方の案内で、私はこの方法での結果を記録していません。</p></div>
+<h3><span class="en" lang="en">Where does my game data go?</span><span class="ja" lang="ja">ゲームのデータはどこへ行きますか?</span></h3>
+<div class="en" lang="en"><p>To the AI service you connected, only when you ask something that needs it. The bridge stores nothing there and does not upload anything by itself. Local files: screenshots it took and a journal of game events, kept in VASSAL's settings folder on your computer.</p></div>
+<div class="ja" lang="ja"><p>つないだ AI サービスへ、必要になる質問をしたときだけ渡ります。ブリッジが自分から何かをアップロードすることはありません。ローカルには、撮ったスクリーンショットとゲームのイベントのジャーナルが、VASSAL の設定フォルダに残ります。</p></div>
+<h3><span class="en" lang="en">Can my opponent tell when Claude moved a piece?</span><span class="ja" lang="ja">相手には、Claude が動かしたと分かりますか?</span></h3>
+<div class="en" lang="en"><p>No. Moves go through the same VASSAL code as a mouse click, so in an online game the other player sees them like any other move; they cannot tell them from yours. If you use it in a game against someone, I suggest telling them.</p></div>
+<div class="ja" lang="ja"><p>分かりません。操作は、マウスのクリックと同じ VASSAL のコードを通るので、オンライン対戦では相手には、ふつうの移動と同じに見えます。あなたの手と区別できません。誰かと対戦するときに使うなら、相手に伝えておくことを勧めます。</p></div>
+<h3><span class="en" lang="en">Does it see my opponent's hidden pieces or cards?</span><span class="ja" lang="ja">相手の伏せた駒やカードが見えますか?</span></h3>
+<div class="en" lang="en"><p>No. Pieces hidden from your player are reported as hidden and are not operated on. Deck contents are not listed, only the number of cards. In my online tests, a write to a piece restricted to the other side was refused, and a drawn card appeared face down with its name absent from the chat.</p></div>
+<div class="ja" lang="ja"><p>見えません。自分のプレイヤーから隠れている駒は hidden と返り、操作もしません。デッキの中身は並べず、枚数だけです。オンラインの確認では、相手の陣営に限定された駒への書き込みは拒否され、引いた札は裏向きで、名前はチャットに出ませんでした。</p></div>
+<h3><span class="en" lang="en">Does it change my module or saved games?</span><span class="ja" lang="ja">モジュールやセーブデータを書き換えますか?</span></h3>
+<div class="en" lang="en"><p>By design, no. It acts inside the running session, like a player. I have not read every line of the code to prove it, so try it on a copy of a game first. It can move pieces and change labels in the game you have open.</p></div>
+<div class="ja" lang="ja"><p>設計上、書き換えません。動いているセッションの中で、プレイヤーのように操作します。コード全体を読んで証明したわけではないので、まずはゲームのコピーで試してください。開いているゲームの駒を動かしたり、ラベルを変えたりはできます。</p></div>
+<h3><span class="en" lang="en">The executables are unsigned. Is that safe?</span><span class="ja" lang="ja">実行ファイルに署名がありません。安全ですか?</span></h3>
+<div class="en" lang="en"><p>I cannot prove it for you. Verify the SHA-256 against <code>SHA256SUMS</code> on the <a href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">release page</a>. On 2026-12-21 both executables were uploaded to VirusTotal; in each case 1 of 67 engines flagged the file (a generic heuristic name) and 66 reported nothing. That is not proof either way, so read the reports yourself. The source is not published at the moment (see below).</p></div>
+<div class="ja" lang="ja"><p>私には証明できません。<a href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">リリースのページ</a>の <code>SHA256SUMS</code> と SHA-256 を照合してください。2026-12-21 に 2 つの実行ファイルを VirusTotal にアップロードし、どちらも 67 エンジン中 1 つ(汎用のヒューリスティックの名前)が検出、66 は何も報告しませんでした。どちらの証拠にもならないので、報告をご自身で読んでください。ソースは現時点では公開していません(下を参照)。</p></div>
+<h3><span class="en" lang="en">Is the HTTP entry safe?</span><span class="ja" lang="ja">HTTP 入口は安全ですか?</span></h3>
+<div class="en" lang="en"><p>It is off by default. When on, it is plain HTTP with a bearer token: anyone who has the token can move pieces. Use it on a trusted LAN only.</p></div>
+<div class="ja" lang="ja"><p>既定ではオフです。オンにすると、Bearer トークンつきの平文の HTTP になり、トークンを持つ人は駒を動かせます。信頼できる LAN だけで使ってください。</p></div>
+
+<h2><span class="en" lang="en">About the project</span><span class="ja" lang="ja">このプロジェクトについて</span></h2>
+<h3><span class="en" lang="en">Is it a computer opponent?</span><span class="ja" lang="ja">コンピュータ対戦相手ですか?</span></h3>
+<div class="en" lang="en"><p>No. It plays no side and chooses no moves of its own; you stay the player. It is not an emulator and not a replacement for VASSAL: it runs inside the VASSAL Player you already use, with your own modules and saved games.</p></div>
+<div class="ja" lang="ja"><p>いいえ。どちらの側も指さず、自分で手を選ぶこともしません。プレイヤーはあなたのままです。エミュレーターでも、VASSAL の代わりでもなく、いつも使っている VASSAL Player の中で、あなたのモジュールとセーブデータのまま動きます。</p></div>
+<h3><span class="en" lang="en">Was it written by AI? Can I trust it?</span><span class="ja" lang="ja">AI が書いたものですか? 信用できますか?</span></h3>
+<div class="en" lang="en"><p>I built it together with Claude: I decided what to build and tested it by hand on real games. I would rather show you what was checked, and what was not (below), than ask you to trust it.</p></div>
+<div class="ja" lang="ja"><p>Claude と一緒に作りました。何を作るかは私が決め、実際のゲームで手で試しました。信用してほしいと頼むより、何を確かめ、何を確かめていないか(下)をお見せしたいと思っています。</p></div>
+<h3><span class="en" lang="en">Why is the source not published?</span><span class="ja" lang="ja">なぜソースを公開していないのですか?</span></h3>
+<div class="en" lang="en"><p>I am still experimenting with the concept, so I have not published it at the moment. I plan to publish it later.</p></div>
+<div class="ja" lang="ja"><p>コンセプトをまだ実験中なので、現時点では公開していません。今後公開する予定です。</p></div>
+<h3><span class="en" lang="en">What does it have to do with VASSAL 4?</span><span class="ja" lang="ja">VASSAL 4 との関係は?</span></h3>
+<div class="en" lang="en"><p>I make no promise about it. This targets VASSAL 3.8.x only, and is not made or endorsed by the VASSAL project.</p></div>
+<div class="ja" lang="ja"><p>約束はしません。これは VASSAL 3.8.x だけが対象で、VASSAL プロジェクトが作ったものでも、承認したものでもありません。</p></div>
+
+<h2><span class="en" lang="en">What has and has not been checked</span><span class="ja" lang="ja">確認したこと・していないこと</span></h2>
+<table>
+<tr><th><span class="en" lang="en">Checked on real games</span><span class="ja" lang="ja">実機で確認</span></th><td><div class="en" lang="en">VASSAL 3.8.2 (up to 0.5.0-beta3) and 3.8.4 (0.5.0-beta4, War of 1812 only), Windows 11, Air Power v1.00 and War of 1812 (v8). Moves, labels, buttons, journal, list completeness and paging. Online play with two players, on Air Power (both the Blue and Red sides) and on War of 1812. Air Power: a label change reached both screens, and a write to a piece restricted to the other side was refused. War of 1812: moves, Undo, dice and drawing from a deck showed up on the other player's screen as expected.</div><div class="ja" lang="ja">VASSAL 3.8.2(0.5.0-beta3 まで)と 3.8.4(0.5.0-beta4、War of 1812 のみ)、Windows 11、Air Power v1.00 と War of 1812(v8)。移動、ラベル、ボタン、ジャーナル、一覧の完全性とページ送り。2 人のオンライン対戦は、Air Power(Blue と Red の両陣営)と War of 1812 で確認。Air Power: ラベルの変更は両方の画面に届き、相手の陣営に限定された駒への書き込みは拒否されました。War of 1812: 移動、Undo、ダイス、デッキから引くことが、相手の画面にも想定どおり出ました。</div></td></tr>
+<tr><th><span class="en" lang="en">Checked by reading the source</span><span class="ja" lang="ja">ソースの検索で確認</span></th><td><div class="en" lang="en">No network calls other than the local listener and local connections. Not checked by monitoring traffic.</div><div class="ja" lang="ja">ローカルの待ち受けと接続以外のネットワーク呼び出しがないこと。通信の監視では確かめていません。</div></td></tr>
+<tr><th><span class="en" lang="en">Not checked</span><span class="ja" lang="ja">未確認</span></th><td><div class="en" lang="en">macOS. Loading a saved game and then paging lists. Heavy load. Other VASSAL versions. Third-party code inside the executables. A client that speaks the newest MCP revision (2026-07-28) was only exercised with hand-made requests.</div><div class="ja" lang="ja">macOS。保存ゲームを読み込んだあとの一覧のページ送り。高い負荷。ほかの VASSAL の版。実行ファイルに含まれるサードパーティのコード。最新の MCP の版(2026-07-28)を話すクライアントは、手作りのリクエストで試しただけです。</div></td></tr>
+</table>
+<h2><span class="en" lang="en">Getting started</span><span class="ja" lang="ja">使い始める</span></h2>
+<h3><span class="en" lang="en">What do I need?</span><span class="ja" lang="ja">何が必要ですか?</span></h3>
+<div class="en" lang="en"><p>Windows x64, VASSAL 3.8.x and a game module, and Claude Desktop (to install the <code>.mcpb</code> extension) or Claude Code (command-line tool). The AI service is separate, with its own account and terms. Tool results and CLI output are in Japanese for now. See the <a href="index.html">guide page</a> and <code>INSTALL.en.md</code>.</p></div>
+<div class="ja" lang="ja"><p>Windows x64、VASSAL 3.8.x とゲームのモジュール、そして Claude Desktop(<code>.mcpb</code> 拡張を入れるため)か Claude Code(コマンドラインツール)。AI サービスは別で、アカウントも規約も別です。ツールの結果と CLI の出力は、今のところ日本語です。<a href="index.html?lang=ja">ガイドページ</a>と <code>INSTALL.md</code> を参照してください。</p></div>
+<h3><span class="en" lang="en">I do not want AI in my games.</span><span class="ja" lang="ja">自分のゲームに AI を入れたくありません。</span></h3>
+<div class="en" lang="en"><p>Then do not install it. If you do not install it, nothing changes in VASSAL. Nothing here runs unless you put the plugin in your plugins folder.</p></div>
+<div class="ja" lang="ja"><p>入れなければ、VASSAL には何も変わりません。プラグインを plugins フォルダに置かない限り、何も動きません。</p></div>
+
+
+<footer>
+<p class="en" lang="en">Questions not answered here: please open an <a href="https://github.com/iriyak/mcp-bridge-for-vassal/issues">Issue</a>. Repository: <a href="https://github.com/iriyak/mcp-bridge-for-vassal">iriyak/mcp-bridge-for-vassal</a>.</p>
+<p class="ja" lang="ja">ここにない質問は、<a href="https://github.com/iriyak/mcp-bridge-for-vassal/issues">Issue</a> でどうぞ。リポジトリ: <a href="https://github.com/iriyak/mcp-bridge-for-vassal">iriyak/mcp-bridge-for-vassal</a>。</p>
+</footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var titles = { en: 'FAQ - MCP Bridge for VASSAL', ja: 'FAQ - MCP Bridge for VASSAL' };
+  var descs = { en: 'Frequently asked questions about MCP Bridge for VASSAL: safety, data and network traffic, hidden information, what was tested.', ja: 'MCP Bridge for VASSAL のよくある質問: 安全性、データと通信、隠れた情報、確認した範囲。' };
+  function set(lang, save) {
+    if (lang !== 'en' && lang !== 'ja') lang = 'en';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    document.title = titles[lang];
+    var m = document.querySelector('meta[name="description"]');
+    if (m) m.setAttribute('content', descs[lang]);
+    var bs = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    }
+    if (save) { try { localStorage.setItem('mbv-lang', lang); } catch (e) {} }
+  }
+  var bs = document.querySelectorAll('[data-set-lang]');
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].addEventListener('click', function () { set(this.getAttribute('data-set-lang'), true); });
+  }
+  var q = /[?&]lang=(en|ja)\b/.exec(location.search);
+  var h = /^#(en|ja)$/.exec(location.hash);
+  var saved = null;
+  try { saved = localStorage.getItem('mbv-lang'); } catch (e) {}
+  var nav = (navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en';
+  set((q && q[1]) || (h && h[1]) || saved || nav, false);
+})();
+</script>
+</body>
+</html>
