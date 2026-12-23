@@ -1,0 +1,13 @@
+# MCP Bridge for VASSAL (Beta)
+
+> An unofficial plugin that lets an AI assistant (Claude) look at your running VASSAL game and, when you ask, act on it. It is not a computer opponent.
+
+## Pages
+
+- [Guide](https://iriyak.github.io/mcp-bridge-for-vassal/index.md): what it is, what it is not, requirements, install, things to read before trying
+- [FAQ](https://iriyak.github.io/mcp-bridge-for-vassal/faq.md): setup, supported versions, safety, hidden information, data and network traffic
+
+## Japanese
+
+- [ガイド](https://iriyak.github.io/mcp-bridge-for-vassal/index.ja.md)
+- [FAQ](https://iriyak.github.io/mcp-bridge-for-vassal/faq.ja.md)
