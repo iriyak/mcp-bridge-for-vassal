@@ -49,6 +49,15 @@ html[data-lang="ja"] .toc a .ja{display:inline}
 .faq-body h2:first-child{margin-top:0;border-top:0}
 .faq-body h2{scroll-margin-top:1rem}
 @media (max-width:820px){.faq{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:.3rem;border-left:0;margin-bottom:1rem}.toc a{border:1px solid var(--line);border-radius:6px;margin:0;padding:.2rem .7rem}.toc a.active{border-color:var(--accent)}}
+h2,h3{scroll-margin-top:1rem}
+.hlink{display:inline-block;margin-left:.3rem;padding:0 .2rem;line-height:1;vertical-align:middle;color:var(--mute);opacity:0;position:relative}
+.hlink svg{width:.9em;height:.9em;display:block}
+h2:hover .hlink,h3:hover .hlink,.hlink:focus-visible,.hlink.done{opacity:1}
+.hlink:hover{color:var(--accent)}
+.hlink .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hlink.done::after{content:attr(data-msg);position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:.2rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.2rem .5rem;font-size:.75rem;font-weight:400;white-space:nowrap;z-index:1}
+@media (hover:none){.hlink{opacity:.55;padding:0 .4rem}}
+@media (max-width:820px){.hlink.done::after{left:auto;right:0;top:auto;bottom:100%;transform:none}}
 </style>
 </head>
 <body>
@@ -69,100 +78,100 @@ html[data-lang="ja"] .toc a .ja{display:inline}
 </nav>
 <div class="faq-body">
 <h2 id="setup"><span class="en" lang="en">Setup</span><span class="ja" lang="ja">セットアップ</span></h2>
-<h3><span class="en" lang="en">What do I need?</span><span class="ja" lang="ja">何が必要ですか?</span></h3>
+<h3 id="need"><span class="en" lang="en">What do I need?</span><span class="ja" lang="ja">何が必要ですか?</span></h3>
 <div class="en" lang="en"><p>Windows x64, VASSAL 3.8.x and a game module, and Claude Desktop (to install the <code>.mcpb</code> extension) or Claude Code (command-line tool). The AI service is separate, with its own account and terms. Tool results and CLI output are in Japanese for now. See the <a href="index.html">guide page</a> and <code>INSTALL.en.md</code>.</p></div>
 <div class="ja" lang="ja"><p>Windows x64、VASSAL 3.8.x とゲームのモジュール、そして Claude Desktop(<code>.mcpb</code> 拡張を入れるため)か Claude Code(コマンドラインツール)。AI サービスは別で、アカウントも規約も別です。ツールの結果と CLI の出力は、今のところ日本語です。<a href="index.html?lang=ja">ガイドページ</a>と <code>INSTALL.md</code> を参照してください。</p></div>
 
-<h3><span class="en" lang="en">How do I connect Claude to VASSAL?</span><span class="ja" lang="ja">Claude を VASSAL につなぐには?</span></h3>
+<h3 id="connect-claude"><span class="en" lang="en">How do I connect Claude to VASSAL?</span><span class="ja" lang="ja">Claude を VASSAL につなぐには?</span></h3>
 <div class="en" lang="en"><p>Follow one of these three routes in the install guide (<a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.en.md">INSTALL.en.md</a>):</p><ol><li>The Claude Desktop chat, through the MCP server (stdio, the <code>.mcpb</code> extension).</li><li>A coding agent on another PC, through the MCP server over Streamable HTTP.</li><li>Claude Code on the same PC, through the command-line tool.</li></ol><p>For every route, first put the plugin (<code>.vmdx</code>) into VASSAL's plugins folder, then follow that route's steps and import the skills. A short version is on the <a href="index.html">guide page</a>.</p></div>
 <div class="ja" lang="ja"><p>インストールガイド(<a href="https://github.com/iriyak/mcp-bridge-for-vassal/blob/main/INSTALL.md">INSTALL.md</a>)の、次の 3 つの手順のどれかに従ってください。</p><ol><li>Claude Desktop のチャットから、MCP サーバー(stdio、<code>.mcpb</code> 拡張)を通す。</li><li>別の PC のコーディングエージェントから、Streamable HTTP の MCP サーバーを通す。</li><li>同じ PC の Claude Code から、コマンドラインツールを使う。</li></ol><p>どの手順でも、先にプラグイン(<code>.vmdx</code>)を VASSAL の plugins フォルダに置き、そのあと各手順を進めて、skill を取り込みます。要点は<a href="index.html?lang=ja">ガイドページ</a>にあります。</p></div>
-<h3><span class="en" lang="en">How do I connect Codex to VASSAL?</span><span class="ja" lang="ja">Codex を VASSAL につなぐには?</span></h3>
+<h3 id="connect-codex"><span class="en" lang="en">How do I connect Codex to VASSAL?</span><span class="ja" lang="ja">Codex を VASSAL につなぐには?</span></h3>
 <div class="en" lang="en"><p>I have not tested it with Codex. Any app that can start a local MCP server (stdio) or call a Streamable HTTP MCP server with a bearer token can in principle use it: register the <code>vassal-mcp-server</code> executable by hand (route 1 above, done manually), or use the HTTP entry (route 2). An app that can run commands on the same PC can also use the command-line tool (route 3). The exact settings differ by app, so see that app's MCP documentation. The skills in the package have only been tested with Claude, and I do not know whether other apps can use them; the command-line tool's own <code>help</code> lists its commands.</p></div>
 <div class="ja" lang="ja"><p>Codex では確認していません。ローカルの MCP サーバー(stdio)を起動できるか、Bearer トークン付きの Streamable HTTP の MCP サーバーを呼べるアプリなら、原理的には使えます。<code>vassal-mcp-server</code> の実行ファイルを手で登録するか(上の手順 1 を手動で行う)、HTTP の入口を使います(手順 2)。同じ PC でコマンドを実行できるアプリなら、コマンドラインツール(手順 3)も使えます。設定の細部はアプリごとに違うので、そのアプリの MCP の説明を見てください。同梱の skill の動作確認は、Claude でしか行っていません。ほかのアプリで使えるかは、分かりません。CLI の <code>help</code> で、コマンドの一覧が見られます。</p></div>
-<h3><span class="en" lang="en">How do I connect Cursor to VASSAL?</span><span class="ja" lang="ja">Cursor を VASSAL につなぐには?</span></h3>
+<h3 id="connect-cursor"><span class="en" lang="en">How do I connect Cursor to VASSAL?</span><span class="ja" lang="ja">Cursor を VASSAL につなぐには?</span></h3>
 <div class="en" lang="en"><p>Same as Codex: I have not tested it with Cursor. See "How do I connect Codex to VASSAL?" above.</p></div>
 <div class="ja" lang="ja"><p>Codex と同様です。Cursor では確認していません。上の「Codex を VASSAL につなぐには?」を参照してください。</p></div>
-<h3><span class="en" lang="en">How do I connect VS Code to VASSAL?</span><span class="ja" lang="ja">VS Code を VASSAL につなぐには?</span></h3>
+<h3 id="connect-vscode"><span class="en" lang="en">How do I connect VS Code to VASSAL?</span><span class="ja" lang="ja">VS Code を VASSAL につなぐには?</span></h3>
 <div class="en" lang="en"><p>Same as Codex: I have not tested it with VS Code. See "How do I connect Codex to VASSAL?" above.</p></div>
 <div class="ja" lang="ja"><p>Codex と同様です。VS Code では確認していません。上の「Codex を VASSAL につなぐには?」を参照してください。</p></div>
-<h3><span class="en" lang="en">Which AI apps work with MCP Bridge for VASSAL?</span><span class="ja" lang="ja">どの AI アプリで使えますか?</span></h3>
+<h3 id="ai-apps"><span class="en" lang="en">Which AI apps work with MCP Bridge for VASSAL?</span><span class="ja" lang="ja">どの AI アプリで使えますか?</span></h3>
 <div class="en" lang="en"><p>Tested: Claude Desktop (MCP over stdio) and Claude Code (the command-line tool). Not tested: every other app. Anything that speaks MCP (stdio or Streamable HTTP), or can run a command-line tool on the same PC, may work, but I make no promise.</p></div>
 <div class="ja" lang="ja"><p>確認済み: Claude Desktop(MCP over stdio)と Claude Code(コマンドラインツール)。そのほかのアプリは確認していません。MCP(stdio か Streamable HTTP)を話せるか、同じ PC でコマンドラインツールを実行できるものなら動く可能性はありますが、約束はしません。</p></div>
-<h3><span class="en" lang="en">Can I connect multiple AI apps to VASSAL at once?</span><span class="ja" lang="ja">複数の AI アプリを同時につなげますか?</span></h3>
+<h3 id="multiple-ai-apps"><span class="en" lang="en">Can I connect multiple AI apps to VASSAL at once?</span><span class="ja" lang="ja">複数の AI アプリを同時につなげますか?</span></h3>
 <div class="en" lang="en"><p>For looking, yes. For moving things, please take turns.</p>
 <p>Multiple apps can ask VASSAL what is on the board at the same time. I have tried this with two at once, not with three or more: the MCP server and the command-line tool together, and the Claude Desktop chat and the Claude Code tab together. Both worked.</p>
 <p>Changing the game is different. I have not built a safeguard yet for multiple apps changing the game at the very same moment. If two of them ask to move or change the same piece at nearly the same time, I cannot promise which request wins, or that the result is what either of you meant. So let one app make changes at a time, and use the others only to look. The journal records what was done, if you need to find out afterwards.</p></div>
 <div class="ja" lang="ja"><p>見るだけなら、はい。動かすときは、順番にお願いします。</p>
 <p>複数のアプリが同時に、盤上に何があるかを VASSAL に尋ねることはできます。試したのは 2 つを同時に使う場合だけで、3 つ以上は試していません。MCP サーバーとコマンドラインツールの組み合わせと、Claude Desktop のチャットと Claude Code のタブの組み合わせで、どちらも動作しました。</p>
 <p>ゲームを変更する場合は、話が違います。複数のアプリが、まったく同じ瞬間にゲームを変更することへの安全装置は、まだ作っていません。そのうちの 2 つが、同じ駒を、ほぼ同時に動かしたり変更したりしようとすると、どちらの依頼が通るのか、結果がどちらの意図どおりになるのかを、約束できません。変更をするアプリは一度に 1 つだけにして、ほかは見るためだけに使ってください。あとで何が行われたかを調べたいときは、ジャーナルに記録があります。</p></div>
-<h3><span class="en" lang="en">Can I connect multiple VASSAL Players at once?</span><span class="ja" lang="ja">複数の VASSAL Player を同時につなげますか?</span></h3>
+<h3 id="multiple-players"><span class="en" lang="en">Can I connect multiple VASSAL Players at once?</span><span class="ja" lang="ja">複数の VASSAL Player を同時につなげますか?</span></h3>
 <div class="en" lang="en"><p>Yes. Each running VASSAL Player opens its own bridge, and the tools and the command-line tool tell them apart by process id (<code>pid</code>). If exactly one is running, you do not need to say which. If several are running and no <code>pid</code> is given, nothing is executed and the request is refused, with the candidates listed, so it never acts on the wrong game by guessing. I have run War of 1812 and Air Power together, and two War of 1812 sessions, this way.</p></div>
 <div class="ja" lang="ja"><p>はい。起動している VASSAL Player は、それぞれ自分のブリッジを開き、ツールとコマンドラインツールは、プロセス ID(<code>pid</code>)で区別します。1 つだけ起動しているときは、どれかを指定する必要はありません。複数起動していて <code>pid</code> の指定がないときは、何も実行せずに断り、候補を一覧で返します。推測で違うゲームを操作することは、ありません。War of 1812 と Air Power を一緒に起動した場合と、War of 1812 を 2 つ起動した場合で、この方法で使い分けた実績があります。</p></div>
 <h2 id="about"><span class="en" lang="en">About MCP Bridge for VASSAL</span><span class="ja" lang="ja">MCP Bridge for VASSAL について</span></h2>
-<h3><span class="en" lang="en">What can the AI do in VASSAL?</span><span class="ja" lang="ja">AI は VASSAL で何ができますか?</span></h3>
+<h3 id="what-ai-can-do"><span class="en" lang="en">What can the AI do in VASSAL?</span><span class="ja" lang="ja">AI は VASSAL で何ができますか?</span></h3>
 <div class="en" lang="en"><p>Through 24 tools it can list maps, boards, pieces, decks and palettes; take screenshots of a map; read the game journal and history; find places and measure hex distance; move pieces and place pieces from the palette; draw cards from a deck; run a piece's commands; press toolbar buttons; and change Text Labels. It acts like a player inside the running session, and only on what your own player can see. It does not play a side or choose moves on its own: it acts when you ask.</p></div>
 <div class="ja" lang="ja"><p>24 個のツールで、マップ・ボード・駒・デッキ・パレットの一覧、マップのスクリーンショット、ゲームのジャーナルと履歴の読み取り、場所の検索とヘクスの距離の測定、駒の移動とパレットからの配置、デッキからのカード引き、駒のコマンドの実行、ツールバーのボタン、Text Label の変更ができます。動いているセッションの中で、あなたのプレイヤーに見えるものだけを対象に、プレイヤーのように操作します。どちらの側も指さず、自分で手を選ぶこともしません。頼まれたときに動きます。</p></div>
-<h3><span class="en" lang="en">Which VASSAL versions are supported?</span><span class="ja" lang="ja">対応している VASSAL のバージョンは?</span></h3>
+<h3 id="vassal-versions"><span class="en" lang="en">Which VASSAL versions are supported?</span><span class="ja" lang="ja">対応している VASSAL のバージョンは?</span></h3>
 <div class="en" lang="en"><p>It targets VASSAL 3.8.x. It was tested with 3.8.2 (up to 0.5.0-beta3) and 3.8.4 (0.5.0-beta4, War of 1812 only). Other versions have not been checked. I make no promise about VASSAL 4.</p></div>
 <div class="ja" lang="ja"><p>VASSAL 3.8.x が対象です。3.8.2(0.5.0-beta3 まで)と 3.8.4(0.5.0-beta4、War of 1812 のみ)で確認しました。ほかのバージョンは確認していません。VASSAL 4 については、約束をしません。</p></div>
-<h3><span class="en" lang="en">Does it work on Windows, macOS and Linux?</span><span class="ja" lang="ja">Windows、macOS、Linux で動きますか?</span></h3>
+<h3 id="operating-systems"><span class="en" lang="en">Does it work on Windows, macOS and Linux?</span><span class="ja" lang="ja">Windows、macOS、Linux で動きますか?</span></h3>
 <div class="en" lang="en"><p>Windows x64 only, for now (tested on Windows 11). No macOS or Linux build is published and none has been tested, but I am considering them.</p></div>
 <div class="ja" lang="ja"><p>今のところ、Windows x64 だけです(Windows 11 で確認)。macOS 版と Linux 版は公開しておらず、確認もしていませんが、検討中です。</p></div>
-<h3><span class="en" lang="en">Do I need a GPU?</span><span class="ja" lang="ja">GPU は必要ですか?</span></h3>
+<h3 id="gpu"><span class="en" lang="en">Do I need a GPU?</span><span class="ja" lang="ja">GPU は必要ですか?</span></h3>
 <div class="en" lang="en"><p>Not for MCP Bridge for VASSAL itself: the plugin, the MCP server and the command-line tool do not use a GPU. VASSAL Player runs as it always does. The AI itself runs on the AI service you connect (here Claude), not on your PC. If you connect an AI app that runs a model on your own machine, that app's own requirements apply.</p></div>
 <div class="ja" lang="ja"><p>MCP Bridge for VASSAL 自体には、必要ありません。プラグイン、MCP サーバー、コマンドラインツールは、GPU を使いません。VASSAL Player はいつもどおり動きます。AI そのものは、つないだ AI サービス(ここでは Claude)の側で動き、あなたの PC では動きません。自分のマシンでモデルを動かす AI アプリをつなぐ場合は、そのアプリの要件が適用されます。</p></div>
-<h3><span class="en" lang="en">Is it a computer opponent?</span><span class="ja" lang="ja">コンピュータ対戦相手ですか?</span></h3>
+<h3 id="computer-opponent"><span class="en" lang="en">Is it a computer opponent?</span><span class="ja" lang="ja">コンピュータ対戦相手ですか?</span></h3>
 <div class="en" lang="en"><p>No. It plays no side and chooses no moves of its own; you stay the player. It is not an emulator and not a replacement for VASSAL: it runs inside the VASSAL Player you already use, with your own modules and saved games.</p></div>
 <div class="ja" lang="ja"><p>いいえ。どちらの側も指さず、自分で手を選ぶこともしません。プレイヤーはあなたのままです。エミュレーターでも、VASSAL の代わりでもなく、いつも使っている VASSAL Player の中で、あなたのモジュールとセーブデータのまま動きます。</p></div>
-<h3><span class="en" lang="en">Was it written by AI? Can I trust it?</span><span class="ja" lang="ja">AI が書いたものですか? 信用できますか?</span></h3>
+<h3 id="written-by-ai"><span class="en" lang="en">Was it written by AI? Can I trust it?</span><span class="ja" lang="ja">AI が書いたものですか? 信用できますか?</span></h3>
 <div class="en" lang="en"><p>I built it together with Claude: I decided what to build and tested it by hand on real games. I would rather show you what was checked, and what was not (see "What has and has not been checked?"), than ask you to trust it.</p></div>
 <div class="ja" lang="ja"><p>Claude と一緒に作りました。何を作るかは私が決め、実際のゲームで手で試しました。信用してほしいと頼むより、何を確かめ、何を確かめていないか(「確認したこと・していないことは?」を参照)をお見せしたいと思っています。</p></div>
-<h3><span class="en" lang="en">Why is the source not published?</span><span class="ja" lang="ja">なぜソースを公開していないのですか?</span></h3>
+<h3 id="source-code"><span class="en" lang="en">Why is the source not published?</span><span class="ja" lang="ja">なぜソースを公開していないのですか?</span></h3>
 <div class="en" lang="en"><p>I am still experimenting with the concept, so I have not published it at the moment. I plan to publish it later.</p></div>
 <div class="ja" lang="ja"><p>コンセプトをまだ実験中なので、現時点では公開していません。今後公開する予定です。</p></div>
-<h3><span class="en" lang="en">What does it have to do with VASSAL 4?</span><span class="ja" lang="ja">VASSAL 4 との関係は?</span></h3>
+<h3 id="vassal-4"><span class="en" lang="en">What does it have to do with VASSAL 4?</span><span class="ja" lang="ja">VASSAL 4 との関係は?</span></h3>
 <div class="en" lang="en"><p>I make no promise about it. This targets VASSAL 3.8.x only, and is not made or endorsed by the VASSAL project.</p></div>
 <div class="ja" lang="ja"><p>約束はしません。これは VASSAL 3.8.x だけが対象で、VASSAL プロジェクトが作ったものでも、承認したものでもありません。</p></div>
 
-<h3><span class="en" lang="en">What has and has not been checked?</span><span class="ja" lang="ja">確認したこと・していないことは?</span></h3>
+<h3 id="checked"><span class="en" lang="en">What has and has not been checked?</span><span class="ja" lang="ja">確認したこと・していないことは?</span></h3>
 <table>
 <tr><th><span class="en" lang="en">Checked on real games</span><span class="ja" lang="ja">実機で確認</span></th><td><div class="en" lang="en">VASSAL 3.8.2 (up to 0.5.0-beta3) and 3.8.4 (0.5.0-beta4, War of 1812 only), Windows 11, Air Power v1.00 and War of 1812 (v8). Moves, labels, buttons, journal, list completeness and paging. Online play with two players, on Air Power (both the Blue and Red sides) and on War of 1812. Air Power: a label change reached both screens, and a write to a piece restricted to the other side was refused. War of 1812: moves, Undo, dice and drawing from a deck showed up on the other player's screen as expected. Several VASSAL Players at once (War of 1812 with Air Power, and two War of 1812 sessions), selected by pid. The MCP server and the command-line tool at the same time, and the Claude Desktop chat and the Claude Code tab at the same time.</div><div class="ja" lang="ja">VASSAL 3.8.2(0.5.0-beta3 まで)と 3.8.4(0.5.0-beta4、War of 1812 のみ)、Windows 11、Air Power v1.00 と War of 1812(v8)。移動、ラベル、ボタン、ジャーナル、一覧の完全性とページ送り。2 人のオンライン対戦は、Air Power(Blue と Red の両陣営)と War of 1812 で確認。Air Power: ラベルの変更は両方の画面に届き、相手の陣営に限定された駒への書き込みは拒否されました。War of 1812: 移動、Undo、ダイス、デッキから引くことが、相手の画面にも想定どおり出ました。複数の VASSAL Player の同時起動(War of 1812 と Air Power、War of 1812 を 2 つ)を、pid で使い分けました。MCP サーバーとコマンドラインツールの同時使用、Claude Desktop のチャットと Claude Code のタブの同時使用も確認しました。</div></td></tr>
 <tr><th><span class="en" lang="en">Checked by reading the source</span><span class="ja" lang="ja">ソースの検索で確認</span></th><td><div class="en" lang="en">No network calls other than the local listener and local connections. Not checked by monitoring traffic.</div><div class="ja" lang="ja">ローカルの待ち受けと接続以外のネットワーク呼び出しがないこと。通信の監視では確かめていません。</div></td></tr>
 <tr><th><span class="en" lang="en">Not checked</span><span class="ja" lang="ja">未確認</span></th><td><div class="en" lang="en">macOS. Loading a saved game and then paging lists. Heavy load. Other VASSAL versions. Three or more AI apps at once. Multiple apps changing the same piece at the same moment (there is no safeguard for that yet). Third-party code inside the executables. A client that speaks the newest MCP revision (2026-07-28) was only exercised with hand-made requests.</div><div class="ja" lang="ja">macOS。保存ゲームを読み込んだあとの一覧のページ送り。高い負荷。ほかの VASSAL の版。3 つ以上の AI アプリの同時利用。複数のアプリが同じ瞬間に同じ駒を変更すること(その安全装置は、まだありません)。実行ファイルに含まれるサードパーティのコード。最新の MCP の版(2026-07-28)を話すクライアントは、手作りのリクエストで試しただけです。</div></td></tr>
 </table>
-<h3><span class="en" lang="en">Can I turn it off temporarily?</span><span class="ja" lang="ja">一時的に無効にできますか?</span></h3>
+<h3 id="turn-off"><span class="en" lang="en">Can I turn it off temporarily?</span><span class="ja" lang="ja">一時的に無効にできますか?</span></h3>
 <div class="en" lang="en"><p>Yes. In Claude Desktop, switch off MCP Bridge for VASSAL in the extension's settings (the on/off toggle); switch it on again when you want it back. For the command-line tool or an MCP server you registered by hand with Claude Code, remove the registration (or simply do not run the command). While it is off, nothing connects to VASSAL. The bridge inside VASSAL Player keeps listening on your own computer, but only a program that has its token can talk to it. To take it out completely, remove <code>vassal-mcp-bridge.vmdx</code> from VASSAL's plugins folder and restart VASSAL Player. If you never install it, VASSAL stays exactly as it is.</p></div>
 <div class="ja" lang="ja"><p>はい。Claude Desktop では、拡張機能の設定で MCP Bridge for VASSAL をオフにします(有効/無効のスイッチ)。また使いたくなったら、オンに戻します。コマンドラインツールや、Claude Code に手で登録した MCP サーバーの場合は、登録を外します(または、コマンドを実行しないだけでも構いません)。オフの間は、何も VASSAL に接続しません。VASSAL Player の中のブリッジは、あなた自身のコンピューターで待ち受けたままですが、そのトークンを持つプログラムだけが話しかけられます。完全に外すには、VASSAL の plugins フォルダから <code>vassal-mcp-bridge.vmdx</code> を取り除き、VASSAL Player を再起動します。インストールしなければ、VASSAL は何も変わりません。</p></div>
 
 
 
 <h2 id="safety"><span class="en" lang="en">Safety</span><span class="ja" lang="ja">安全性</span></h2>
-<h3><span class="en" lang="en">Does it see my opponent's hidden pieces or cards?</span><span class="ja" lang="ja">相手の伏せた駒やカードが見えますか?</span></h3>
+<h3 id="hidden-pieces"><span class="en" lang="en">Does it see my opponent's hidden pieces or cards?</span><span class="ja" lang="ja">相手の伏せた駒やカードが見えますか?</span></h3>
 <div class="en" lang="en"><p>By design, no. It follows VASSAL Player's own rules for what is hidden from your player, the same rules that decide what your screen shows, so it sees only what you can see. Pieces hidden from your player are reported as hidden and are not operated on. Deck contents are not listed, only the number of cards. In my online tests, a write to a piece restricted to the other side was refused, and a drawn card appeared face down with its name absent from the chat. If a module hides something by means other than VASSAL's own, the bridge cannot know that. I have checked this only with Air Power and War of 1812.</p></div>
 <div class="ja" lang="ja"><p>設計上、見えません。あなたのプレイヤーから何が隠されているかは、VASSAL Player 自身の規則(画面に何を映すかを決めるのと同じ規則)に従うので、あなたに見えるものしか見えません。自分のプレイヤーから隠れている駒は hidden と返り、操作もしません。デッキの中身は並べず、枚数だけです。オンラインの確認では、相手の陣営に限定された駒への書き込みは拒否され、引いた札は裏向きで、名前はチャットに出ませんでした。モジュールが VASSAL 自身の仕組み以外の方法で何かを隠している場合、ブリッジにはそれが分かりません。これを確かめたのは Air Power と War of 1812 だけです。</p></div>
-<h3><span class="en" lang="en">Does the journal record my opponent's hidden information? Could someone read it that way?</span><span class="ja" lang="ja">ジャーナルに、相手の隠した情報は記録されますか? それを読んで盗み見ることはできますか?</span></h3>
+<h3 id="journal-hidden-info"><span class="en" lang="en">Does the journal record my opponent's hidden information? Could someone read it that way?</span><span class="ja" lang="ja">ジャーナルに、相手の隠した情報は記録されますか? それを読んで盗み見ることはできますか?</span></h3>
 <div class="en" lang="en"><p>No. Before anything is written to the journal file, whatever would reveal what a piece hidden from your player is (its kind and state) is removed and replaced with a placeholder. If the bridge cannot tell whether something is visible to you, it leaves it out. Because it is never written to the file, it cannot be read back through the tools, the command-line tool, or by opening the file yourself.</p>
 <p>What stays in the journal is what you could also see on your own screen: that a piece moved from one place to another, that a piece was removed, and chat messages. Players' IP addresses are masked too. A piece you hid yourself is visible to you, so it is kept.</p></div>
 <div class="ja" lang="ja"><p>いいえ。ジャーナルのファイルに書く前に、あなたのプレイヤーから隠されている駒が何であるかを明かす情報(種類や状態)を取り除き、別の印に置き換えます。見えるかどうか判定できないものは、書きません。ファイルに書かれないので、ツールやコマンドラインツールからも、ファイルを自分で開いても、取り出すことはできません。</p>
 <p>ジャーナルに残るのは、あなた自身の画面でも見える情報です。駒がある場所から別の場所へ移動したこと、駒が取り除かれたこと、チャットのメッセージです。プレイヤーの IP アドレスも伏せます。あなた自身が隠した駒は、あなたには見えるので、残ります。</p></div>
-<h3><span class="en" lang="en">Can my opponent tell when Claude moved a piece?</span><span class="ja" lang="ja">相手には、Claude が動かしたと分かりますか?</span></h3>
+<h3 id="opponent-can-tell"><span class="en" lang="en">Can my opponent tell when Claude moved a piece?</span><span class="ja" lang="ja">相手には、Claude が動かしたと分かりますか?</span></h3>
 <div class="en" lang="en"><p>No. Moves go through the same VASSAL code as a mouse click, so in an online game the other player sees them like any other move; they cannot tell them from yours. If you use it in a game against someone, I suggest telling them.</p></div>
 <div class="ja" lang="ja"><p>分かりません。操作は、マウスのクリックと同じ VASSAL のコードを通るので、オンライン対戦では相手には、ふつうの移動と同じに見えます。あなたの手と区別できません。誰かと対戦するときに使うなら、相手に伝えておくことを勧めます。</p></div>
-<h3><span class="en" lang="en">Does it change my module or saved games?</span><span class="ja" lang="ja">モジュールやセーブデータを書き換えますか?</span></h3>
+<h3 id="module-and-saves"><span class="en" lang="en">Does it change my module or saved games?</span><span class="ja" lang="ja">モジュールやセーブデータを書き換えますか?</span></h3>
 <div class="en" lang="en"><p>By design, no. It acts inside the running session, like a player.</p></div>
 <div class="ja" lang="ja"><p>設計上、書き換えません。動いているセッションの中で、プレイヤーのように操作します。</p></div>
-<h3><span class="en" lang="en">Where does my game data go?</span><span class="ja" lang="ja">ゲームのデータはどこへ行きますか?</span></h3>
+<h3 id="game-data"><span class="en" lang="en">Where does my game data go?</span><span class="ja" lang="ja">ゲームのデータはどこへ行きますか?</span></h3>
 <div class="en" lang="en"><p>What the assistant reads (piece lists, screenshots, the game log) goes to the AI service you connected, here Claude, only when you ask something that needs it. It is handled under that service's terms, as if you had pasted it into a chat. The bridge itself does not upload anything. Local files: screenshots it took and a journal of game events, kept in VASSAL's settings folder on your computer.</p></div>
 <div class="ja" lang="ja"><p>アシスタントが読んだ内容(駒の一覧、スクリーンショット、ゲームのログ)は、必要になる質問をしたときだけ、つないだ AI サービス(ここでは Claude)に渡ります。そのサービスの規約のもとでの扱いで、チャットに貼ったのと同じ扱いです。ブリッジが自分から何かをアップロードすることはありません。ローカルには、撮ったスクリーンショットとゲームのイベントのジャーナルが、VASSAL の設定フォルダに残ります。</p></div>
-<h3><span class="en" lang="en">Is there outbound traffic?</span><span class="ja" lang="ja">外向きの通信はありますか?</span></h3>
+<h3 id="outbound-traffic"><span class="en" lang="en">Is there outbound traffic?</span><span class="ja" lang="ja">外向きの通信はありますか?</span></h3>
 <div class="en" lang="en"><p>No. The only data that leaves your computer is what the AI app you use (Claude Desktop or Claude Code) sends to the AI service, as described in "Where does my game data go?". The plugin, the MCP server and the command-line tool make no other outbound connections: they talk only to each other, on your own computer (<code>127.0.0.1</code>). The optional HTTP entry does not connect out either; it only listens, and only if you turn it on.</p>
 <p>This is by design. I have not monitored network traffic to prove it, and because the source is not published yet, you cannot check it yourself for now; once it is published, anyone can. VASSAL itself has its own network use (online play, update checks), which is unrelated to this project.</p></div>
 <div class="ja" lang="ja"><p>ありません。あなたのコンピューターから出ていくデータは、お使いの AI アプリ(Claude Desktop や Claude Code)が AI サービスに送るものだけです。それは「ゲームのデータはどこへ行きますか?」に書いたとおりです。プラグイン、MCP サーバー、コマンドラインツールは、それ以外の外向きの接続をしません。互いに、あなた自身のコンピューターの中(<code>127.0.0.1</code>)で話すだけです。任意の HTTP 入口も、外へは接続しません。待ち受けるだけで、オンにしたときだけです。</p>
 <p>これは設計によるものです。通信を監視して証明したわけではなく、ソースはまだ公開していないので、今はご自身で確認できません。公開すれば、どなたでも確認できます。VASSAL 自体には、このプロジェクトとは別に、独自の通信(オンライン対戦、更新チェック)があります。</p></div>
-<h3><span class="en" lang="en">The executables are unsigned. Is that safe?</span><span class="ja" lang="ja">実行ファイルに署名がありません。安全ですか?</span></h3>
+<h3 id="unsigned"><span class="en" lang="en">The executables are unsigned. Is that safe?</span><span class="ja" lang="ja">実行ファイルに署名がありません。安全ですか?</span></h3>
 <div class="en" lang="en"><p>I cannot prove it for you. Verify the SHA-256 against <code>SHA256SUMS</code> on the <a href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">release page</a>. On 2026-12-21 both executables were uploaded to VirusTotal; in each case 1 of 67 engines flagged the file (a generic heuristic name) and 66 reported nothing. That is not proof either way, so read the reports yourself. The source is not published at the moment (see "Why is the source not published?").</p></div>
 <div class="ja" lang="ja"><p>私には証明できません。<a href="https://github.com/iriyak/mcp-bridge-for-vassal/releases">リリースのページ</a>の <code>SHA256SUMS</code> と SHA-256 を照合してください。2026-12-21 に 2 つの実行ファイルを VirusTotal にアップロードし、どちらも 67 エンジン中 1 つ(汎用のヒューリスティックの名前)が検出、66 は何も報告しませんでした。どちらの証拠にもならないので、報告をご自身で読んでください。ソースは現時点では公開していません(「なぜソースを公開していないのですか?」を参照)。</p></div>
-<h3><span class="en" lang="en">Is the HTTP entry safe?</span><span class="ja" lang="ja">HTTP 入口は安全ですか?</span></h3>
+<h3 id="http-entry"><span class="en" lang="en">Is the HTTP entry safe?</span><span class="ja" lang="ja">HTTP 入口は安全ですか?</span></h3>
 <div class="en" lang="en"><p>It is off by default. When on, it is plain HTTP with a bearer token: anyone who has the token can move pieces. Use it on a trusted LAN only.</p></div>
 <div class="ja" lang="ja"><p>既定ではオフです。オンにすると、Bearer トークンつきの平文の HTTP になり、トークンを持つ人は駒を動かせます。信頼できる LAN だけで使ってください。</p></div>
 
@@ -221,6 +230,59 @@ html[data-lang="ja"] .toc a .ja{display:inline}
     window.addEventListener('resize', upd);
     upd();
   })();
+</script>
+<script>
+/* heading permalinks: hover to show, click to copy the URL */
+(function () {
+  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>';
+  function fallback(text) {
+    var t = document.createElement('textarea');
+    t.value = text;
+    t.style.position = 'fixed';
+    t.style.opacity = '0';
+    document.body.appendChild(t);
+    t.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+    return ok;
+  }
+  function copy(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+    } else {
+      done(fallback(text));
+    }
+  }
+  var heads = document.querySelectorAll('h2[id], h3[id]');
+  Array.prototype.forEach.call(heads, function (h) {
+    var a = document.createElement('a');
+    var timer;
+    a.className = 'hlink';
+    a.href = '#' + h.id;
+    a.innerHTML = icon + '<span class="en sr" lang="en">Copy link to this section</span><span class="ja sr" lang="ja">この見出しへのリンクをコピー</span>';
+    a.addEventListener('click', function (ev) {
+      /* plain click only copies (no scrolling); ctrl/cmd/shift-click still opens the link */
+      if (!(ev.ctrlKey || ev.metaKey || ev.shiftKey)) ev.preventDefault();
+      /* no query string: each reader gets the page in their own language */
+      copy(location.origin + location.pathname + '#' + h.id, function (ok) {
+        var ja = document.documentElement.getAttribute('data-lang') === 'ja';
+        a.setAttribute('data-msg', ok ? (ja ? 'コピーしました' : 'Link copied') : (ja ? 'コピーできませんでした' : 'Copy failed'));
+        a.classList.add('done');
+        clearTimeout(timer);
+        timer = setTimeout(function () { a.classList.remove('done'); }, 1800);
+      });
+    });
+    h.appendChild(a);
+  });
+  /* the language switch changes heights after the browser has jumped to the hash */
+  function jump() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) t.scrollIntoView();
+  }
+  jump();
+  window.addEventListener('load', jump);
+})();
 </script>
 </body>
 </html>
